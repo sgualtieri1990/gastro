@@ -413,6 +413,10 @@
 }
 
 @media (max-width: 1100px) {
+  .nav > .nav-right-group > .nav-social > .nav-social-link--whatsapp {
+    display: none;
+  }
+
   .nav-desktop {
     display: none;
   }

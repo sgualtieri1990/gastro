@@ -3,18 +3,18 @@
     <strong>Danke, {{ name }}! Deine Anfrage ist raus.</strong>
     <p>
       Wunschtermin: {{ submittedSummary }}. Sobald Carmelo bestätigt, erhältst Du an
-      {{ email }} die Einladung mit Google-Meet-Link.
+      {{ email }} die Einladung zu Microsoft Teams.
     </p>
   </div>
 } @else {
   <form (ngSubmit)="onSubmit()">
     <div class="booking-grid">
       <div class="booking-fields">
-        <p class="booking-kicker">Google Meet · 30 Minuten</p>
+        <p class="booking-kicker">Microsoft Teams · 30 Minuten</p>
         <h2 class="booking-title">Termin <em>vereinbaren.</em></h2>
         <p class="booking-lead">
           Wähle rechts einen freien Slot und trag links deine Daten ein. Wir melden uns mit dem
-          Google-Meet-Link.
+          Microsoft-Teams-Link.
         </p>
 
         <div class="form-row">
