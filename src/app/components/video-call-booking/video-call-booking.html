@@ -1,61 +1,59 @@
 @if (submitted) {
   <div class="success-msg">
-    <strong>Danke, {{ name }}! Deine Anfrage ist raus.</strong>
+    <strong>{{ locale.isItalian() ? 'Grazie, ' + name + '! La tua richiesta è stata inviata.' : 'Danke, ' + name + '! Deine Anfrage ist raus.' }}</strong>
     <p>
-      Wunschtermin: {{ submittedSummary }}. Sobald Carmelo bestätigt, erhältst Du an
-      {{ email }} die Einladung zu Microsoft Teams.
+      {{ locale.isItalian() ? 'Appuntamento richiesto:' : 'Wunschtermin:' }} {{ submittedSummary }}. {{ locale.isItalian() ? 'Dopo la conferma di Carmelo, riceverai l’invito a Microsoft Teams all’indirizzo' : 'Sobald Carmelo bestätigt, erhältst Du an' }}
+      {{ email }} {{ locale.isItalian() ? 'l’invito a Microsoft Teams.' : 'die Einladung zu Microsoft Teams.' }}
     </p>
   </div>
 } @else {
   <form (ngSubmit)="onSubmit()">
     <div class="booking-grid">
       <div class="booking-fields">
-        <p class="booking-kicker">Microsoft Teams · 30 Minuten</p>
-        <h2 class="booking-title">Termin <em>vereinbaren.</em></h2>
+        <p class="booking-kicker">Microsoft Teams · 30 {{ locale.isItalian() ? 'minuti' : 'Minuten' }}</p>
+        <h2 class="booking-title">{{ locale.isItalian() ? 'Prenota un' : 'Termin' }} <em>{{ locale.isItalian() ? 'appuntamento.' : 'vereinbaren.' }}</em></h2>
         <p class="booking-lead">
-          Wähle rechts einen freien Slot und trag links deine Daten ein. Wir melden uns mit dem
-          Microsoft-Teams-Link.
+          {{ locale.isItalian() ? 'Scegli una fascia oraria disponibile a destra e inserisci i tuoi dati a sinistra. Ti invieremo il link Microsoft Teams.' : 'Wähle rechts einen freien Slot und trag links deine Daten ein. Wir melden uns mit dem Microsoft-Teams-Link.' }}
         </p>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="vc-name">Name *</label>
+            <label for="vc-name">{{ locale.isItalian() ? 'Nome *' : 'Name *' }}</label>
             <input id="vc-name" type="text" [(ngModel)]="name" name="name" required />
           </div>
           <div class="form-group">
-            <label for="vc-company">Unternehmensname *</label>
+            <label for="vc-company">{{ locale.isItalian() ? 'Ragione sociale *' : 'Unternehmensname *' }}</label>
             <input id="vc-company" type="text" [(ngModel)]="company" name="company" required />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="vc-email">E-Mail *</label>
+            <label for="vc-email">{{ locale.isItalian() ? 'E-mail *' : 'E-Mail *' }}</label>
             <input id="vc-email" type="email" [(ngModel)]="email" name="email" required />
           </div>
           <div class="form-group">
-            <label for="vc-phone">Telefon</label>
+            <label for="vc-phone">{{ locale.isItalian() ? 'Telefono' : 'Telefon' }}</label>
             <input id="vc-phone" type="tel" [(ngModel)]="phone" name="phone" />
           </div>
         </div>
         <div class="form-group">
-          <label for="vc-message">WAS GENAU IST DEIN ANLIEGEN?</label>
+          <label for="vc-message">{{ locale.isItalian() ? 'QUAL È LA TUA RICHIESTA?' : 'WAS GENAU IST DEIN ANLIEGEN?' }}</label>
           <textarea
             id="vc-message"
             [(ngModel)]="message"
             name="message"
             rows="3"
-            placeholder="Deine Nachricht (optional)"
+            [placeholder]="locale.isItalian() ? 'Il tuo messaggio (facoltativo)' : 'Deine Nachricht (optional)'"
           ></textarea>
           <p class="form-hint">
-            *Teile uns gerne hier vorher mit, was dein Anliegen ist. Möchtest du über unser Sortiment
-            sprechen oder ein bestimmtes Produkt testen?
+            {{ locale.isItalian() ? '*Descrivici brevemente la tua richiesta. Vuoi parlare del nostro assortimento o provare un prodotto specifico?' : '*Teile uns gerne hier vorher mit, was dein Anliegen ist. Möchtest du über unser Sortiment sprechen oder ein bestimmtes Produkt testen?' }}
           </p>
           @if (selectedProducts().length) {
-            <p class="form-hint">{{ selectedProducts().length }} Produkt(e) aus dem Portfolio übernommen.</p>
+            <p class="form-hint">{{ selectedProducts().length }} {{ locale.isItalian() ? 'prodotto/i aggiunto/i dal portfolio.' : 'Produkt(e) aus dem Portfolio übernommen.' }}</p>
           }
         </div>
         <button type="submit" class="btn btn-primary btn-full" [disabled]="!canSubmit">
-          Video-Call anfragen
+          {{ locale.isItalian() ? 'Richiedi una videochiamata' : 'Video-Call anfragen' }}
         </button>
       </div>
 

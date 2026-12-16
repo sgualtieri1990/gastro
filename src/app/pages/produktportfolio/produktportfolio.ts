@@ -8,6 +8,7 @@ import {
 } from '../../data/portfolio-catalog';
 import { demoPrice } from '../../data/demo-prices';
 import { AuthService } from '../../services/auth.service';
+import { LocaleService } from '../../services/locale.service';
 
 const FLAVOR_COLORS: Record<string, string> = {
   nocciola: '#8a5a32',
@@ -48,12 +49,32 @@ const FLAVOR_COLORS: Record<string, string> = {
 export class Produktportfolio {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly auth = inject(AuthService);
+  readonly locale = inject(LocaleService);
 
   readonly loggedIn = this.auth.loggedIn;
   /** Vorschau: eingeloggte Besucher sehen Beispielpreise. */
   readonly showDemoPrices = computed(() => this.auth.demo && this.auth.loggedIn());
 
-  readonly categories = PORTFOLIO_CATEGORIES;
+  get categories() {
+    if (!this.locale.isItalian()) return PORTFOLIO_CATEGORIES;
+    const labels: Record<string, string> = {
+      'dolce-vita': 'Dolce Vita · Gelati e semifreddi',
+      mono: 'Dolce Vita Mono & Mignon',
+      torten: 'Torte e crostate',
+      cornetti: 'Cornetti e dolci',
+      selbermachen: 'Da preparare',
+      gelato: 'Gelato e sorbetto',
+      bagne: 'Le Bagne',
+      frutta: 'Frutta candita',
+      pizzella: 'Pizzella',
+      gusto: 'Buon Gusto e arancini',
+      pasta: 'Pasta',
+    };
+    return PORTFOLIO_CATEGORIES.map((category) => ({
+      ...category,
+      name: labels[category.id] ?? category.name,
+    }));
+  }
   readonly total = PORTFOLIO_PRODUCTS.length;
   readonly activeCategory = signal('alle');
   readonly query = signal('');
@@ -78,6 +99,10 @@ export class Produktportfolio {
       return this.total;
     }
     return PORTFOLIO_PRODUCTS.filter((product) => product.categoryId === categoryId).length;
+  }
+
+  categoryName(categoryId: string): string {
+    return this.categories.find((category) => category.id === categoryId)?.name ?? categoryId;
   }
 
   selectCategory(categoryId: string): void {

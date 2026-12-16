@@ -1,10 +1,22 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
 import { authGuard } from './guards/auth.guard';
 import { PageLayout } from './layout/page-layout';
 
+const localeGuard: CanActivateFn = (route) => {
+  const locale = route.paramMap.get('lang');
+  if (locale === 'de' || locale === 'it') {
+    return true;
+  }
+  const legacyPath = locale ? `/${locale}` : '';
+  return inject(Router).parseUrl(`/de${legacyPath}`);
+};
+
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'de' },
   {
-    path: '',
+    path: ':lang',
+    canActivate: [localeGuard],
     component: PageLayout,
     children: [
       { path: '', loadComponent: () => import('./pages/home/home').then(m => m.Home) },
@@ -91,5 +103,5 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: '' },
+  { path: '**', redirectTo: 'de' },
 ];

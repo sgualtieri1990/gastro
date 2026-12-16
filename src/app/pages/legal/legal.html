@@ -1,7 +1,7 @@
 <app-page-hero
   [title]="title"
   eyebrow="Sicitalia"
-  subtitle="INFORMATIONEN & RECHTLICHES"
+  [subtitle]="locale.isItalian() ? 'INFORMAZIONI E NOTE LEGALI' : 'INFORMATIONEN &amp; RECHTLICHES'"
   [image]="images.hero"
   bgPosition="18% 12%"
 />
@@ -39,15 +39,14 @@
         }
       } @else {
         <p>
-          Diese Seite wird derzeit aktualisiert. Für Fragen zu „{{ title }}" wenden Sie sich bitte
-          direkt an unser Team.
+          {{ locale.isItalian() ? 'Questa pagina è in fase di aggiornamento. Per domande su “' + title + '”, contatta direttamente il nostro team.' : 'Diese Seite wird derzeit aktualisiert. Für Fragen zu „' + title + '“ wenden Sie sich bitte direkt an unser Team.' }}
         </p>
         <p>
-          <strong>E-Mail:</strong>
+          <strong>{{ locale.isItalian() ? 'E-mail:' : 'E-Mail:' }}</strong>
           <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
         </p>
-        <p><strong>Telefon:</strong> {{ contact.phone }}</p>
-        <p><strong>Adresse:</strong> {{ contact.name }}, {{ contact.address }}</p>
+        <p><strong>{{ locale.isItalian() ? 'Telefono:' : 'Telefon:' }}</strong> {{ contact.phone }}</p>
+        <p><strong>{{ locale.isItalian() ? 'Indirizzo:' : 'Adresse:' }}</strong> {{ contact.name }}, {{ contact.address }}</p>
       }
     </div>
   </div>

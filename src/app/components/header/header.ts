@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Logo } from '../logo/logo';
 import { CONTACT, NAV_LEFT, NAV_RIGHT, NavItem } from '../../data/site-content';
 import { AuthService } from '../../services/auth.service';
+import { Locale, LocaleService } from '../../services/locale.service';
 import { ScrollNavService } from '../../services/scroll-nav.service';
 import { WhatsappChooserService } from '../../services/whatsapp-chooser.service';
 
@@ -23,9 +24,14 @@ export class Header implements AfterViewInit {
   private readonly auth = inject(AuthService);
 
   readonly loggedIn = this.auth.loggedIn;
+  readonly locale = inject(LocaleService);
 
-  readonly navLeft = NAV_LEFT;
-  readonly navRight = NAV_RIGHT;
+  get navLeft(): NavItem[] {
+    return this.localizeNav(NAV_LEFT);
+  }
+  get navRight(): NavItem[] {
+    return this.localizeNav(NAV_RIGHT);
+  }
   readonly instagram = CONTACT.instagram;
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);
@@ -79,7 +85,16 @@ export class Header implements AfterViewInit {
     this.closeAccountMenu();
     this.closeMenu();
     await this.auth.logout();
-    await this.router.navigateByUrl('/');
+    await this.router.navigateByUrl(this.locale.path('/'));
+  }
+
+  switchLanguage(locale: Locale): void {
+    this.closeMenu();
+    void this.locale.switchTo(locale);
+  }
+
+  localizedPath(path: string): string {
+    return this.locale.path(path);
   }
 
   openWhatsapp(): void {
@@ -104,7 +119,7 @@ export class Header implements AfterViewInit {
   }
 
   isActive(item: NavItem): boolean {
-    const path = this.router.url.split(/[?#]/)[0] || '/';
+    const path = this.router.url.replace(/^\/(de|it)(?=\/|$)/, '') .split(/[?#]/)[0] || '/';
 
     if (this.scrollNav.isHomeRoute()) {
       const current = this.activeFragment();
@@ -117,7 +132,22 @@ export class Header implements AfterViewInit {
       return false;
     }
 
-    return !item.fragment && path === item.path;
+    return !item.fragment && (path || '/') === item.path;
+  }
+
+  private localizeNav(items: NavItem[]): NavItem[] {
+    if (!this.locale.isItalian()) {
+      return items;
+    }
+    const labels: Record<string, string> = {
+      Bestseller: 'Più venduti',
+      Lieferung: 'Consegne',
+      'Kunde werden': 'Diventa cliente',
+      Portfolio: 'Portfolio',
+      Geschichte: 'La nostra storia',
+      'Termin vereinbaren': 'Prenota un appuntamento',
+    };
+    return items.map((item) => ({ ...item, label: labels[item.label] ?? item.label }));
   }
 
   private syncActiveSection(): void {

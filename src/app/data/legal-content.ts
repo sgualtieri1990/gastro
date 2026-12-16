@@ -318,3 +318,289 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
   agb: AGB,
   tdb: TDB,
 };
+
+export const LEGAL_DOCS_IT: Record<string, LegalDoc> = {
+  datenschutz: {
+    title: 'Informativa sulla privacy',
+    blocks: [
+      h2('Titolare del trattamento'),
+      p('Il titolare del trattamento dei dati personali su questo sito web è:'),
+      p(
+        'Sicitalia – Carmelo Marotta\nBeckerfelder Straße 96\n47269 Duisburg\nGermania\n\nE-mail: info@sicitalia.eu\nTelefono: 0049-203-738 718 15',
+      ),
+
+      h2('Informazioni generali'),
+      p(
+        'Trattiamo i dati personali solo nella misura necessaria a rendere disponibile questo sito web, gestire le richieste, svolgere attività precontrattuali o contrattuali oppure tutelare legittimi interessi.',
+      ),
+      p(
+        'Per dati personali si intendono tutte le informazioni che consentono di identificare una persona direttamente o indirettamente, ad esempio nome, indirizzo e-mail, numero di telefono, indirizzo IP o dati forniti tramite i moduli di contatto.',
+      ),
+
+      h2('Visita del sito web, hosting e file di log del server'),
+      p(
+        'Quando visitate il nostro sito web vengono trattati i dati tecnicamente necessari per visualizzarlo, garantirne il funzionamento stabile e proteggerlo da usi impropri. Tra questi possono rientrare in particolare:',
+      ),
+      p(
+        'indirizzo IP, data e ora dell’accesso, pagine visitate, browser utilizzato, sistema operativo, URL di provenienza (referrer) e dati tecnici di log del server.',
+      ),
+      p(
+        'Il nostro sito web è ospitato da united-domains AG (Starnberg, Germania). I dati personali possono essere trattati sui server di united-domains o da fornitori di servizi incaricati da united-domains. Il trattamento è finalizzato alla messa a disposizione tecnica, alla sicurezza e alla gestione del sito web.',
+      ),
+      p(
+        'La base giuridica è l’art. 6, par. 1, lett. f del GDPR. Il nostro legittimo interesse consiste nel garantire il funzionamento sicuro ed efficiente del sito web.',
+      ),
+
+      h2('Contatti'),
+      p(
+        'Se ci contattate tramite un modulo, per e-mail o per telefono, trattiamo i dati che ci trasmettete, ad esempio nome, azienda, indirizzo e-mail, numero di telefono, testo del messaggio ed eventualmente altre informazioni sulla vostra attività.',
+      ),
+      p(
+        'Utilizziamo tali dati esclusivamente per gestire la vostra richiesta, comunicare con voi ed eventualmente preparare o avviare un rapporto commerciale.',
+      ),
+      p(
+        'La base giuridica è l’art. 6, par. 1, lett. b del GDPR quando la richiesta riguarda un contratto o misure precontrattuali. In tutti gli altri casi, il trattamento si basa sull’art. 6, par. 1, lett. f del GDPR.',
+      ),
+
+      h2('Interesse alla collaborazione e alla fornitura'),
+      p(
+        'Se tramite il nostro sito web manifestate interesse a collaborare con noi o a ricevere forniture, trattiamo i dati aziendali e di contatto che avete indicato. Possono rientrare in particolare:',
+      ),
+      p(
+        'nome, azienda, tipo di attività, indirizzo, numero di telefono, indirizzo e-mail, referente, dati rilevanti ai fini fiscali e informazioni sull’assortimento, sulla zona di consegna o sui prodotti di interesse.',
+      ),
+      p(
+        'Il trattamento è effettuato per valutare e gestire la richiesta, creare un profilo cliente, preparare un possibile rapporto commerciale e organizzare internamente le attività di vendita.',
+      ),
+      p('La base giuridica è l’art. 6, par. 1, lett. b del GDPR.'),
+
+      h2('Account cliente e area clienti'),
+      p(
+        'Se richiedete un account cliente tramite il nostro sito web, trattiamo i dati indicati in tale occasione: nome, qualifica, azienda, tipo di attività, forma societaria, indirizzo commerciale, di consegna e di fatturazione, indirizzi e-mail, numeri di telefono, modalità di contatto preferite, partita IVA o codice fiscale, data di inizio delle consegne desiderata, prodotti di interesse e password scelta da voi.',
+      ),
+      p(
+        'La password non viene memorizzata in chiaro, ma esclusivamente sotto forma di hash protetto mediante una procedura aggiornata. Non possiamo visualizzarla. L’account viene attivato solo dopo una nostra verifica; vi informeremo dell’attivazione via e-mail all’indirizzo indicato.',
+      ),
+      p(
+        'Dopo aver effettuato l’accesso all’area clienti, impostiamo un cookie di sessione tecnicamente necessario per mantenere attiva la vostra autenticazione. Il cookie viene eliminato quando uscite dall’account o chiudete il browser, oppure scade dopo un periodo prolungato di inattività. Per prevenire gli usi impropri (ad es. tentativi di accesso automatizzati), conserviamo inoltre per un breve periodo un identificativo non reversibile del vostro indirizzo IP insieme all’ora della richiesta.',
+      ),
+      p(
+        'Le finalità del trattamento sono la creazione dell’account cliente, la verifica della qualifica di cliente professionale, la messa a disposizione dell’area clienti (ad es. listini prezzi) e la gestione del rapporto commerciale. La base giuridica è l’art. 6, par. 1, lett. b del GDPR; per la prevenzione degli usi impropri, è l’art. 6, par. 1, lett. f del GDPR. I dati vengono conservati per tutta la durata dell’account; su vostra richiesta elimineremo l’account, salvo che sussistano obblighi di conservazione previsti dalla legge.',
+      ),
+
+      h2('Download e cataloghi'),
+      p(
+        'Quando scaricate o richiedete cataloghi, presentazioni o informazioni sui prodotti dal nostro sito web, possono essere trattati dati tecnici relativi all’accesso. Se il download è associato a un modulo, trattiamo anche i dati di contatto inseriti nel modulo.',
+      ),
+      p(
+        'Il trattamento è finalizzato a fornire le informazioni richieste e, se necessario, a gestire la vostra richiesta.',
+      ),
+
+      h2('WhatsApp e servizi di messaggistica'),
+      p(
+        'Sul nostro sito web possiamo offrire la possibilità di contattarci tramite WhatsApp, servizi di messaggistica o canali di comunicazione digitale analoghi.',
+      ),
+      p(
+        'Se ci contattate tramite uno di questi canali, trattiamo i dati che ci trasmettete. Si tratta in particolare di nome, numero di telefono, contenuto dei messaggi, indicazioni temporali ed eventualmente altri dati forniti volontariamente.',
+      ),
+      p(
+        'Per gestire e organizzare queste comunicazioni possiamo avvalerci di fornitori di servizi tecnici per la messaggistica, la posta elettronica e la gestione delle comunicazioni. Tali fornitori trattano i dati personali esclusivamente per nostro conto e secondo le nostre istruzioni.',
+      ),
+      p(
+        'Il trattamento è finalizzato a gestire la vostra richiesta, comunicare con i clienti, ricevere ordini, fornire consulenza e svolgere attività precontrattuali o contrattuali.',
+      ),
+      p(
+        'La base giuridica è l’art. 6, par. 1, lett. b del GDPR quando la comunicazione è finalizzata all’avvio o all’esecuzione di un contratto. Negli altri casi, il trattamento si basa sull’art. 6, par. 1, lett. f del GDPR. Il nostro legittimo interesse consiste nel garantire comunicazioni efficienti, orientate al cliente e tracciabili.',
+      ),
+      p(
+        'Tenete presente che, quando utilizzate servizi di messaggistica esterni, il rispettivo fornitore può trattare a sua volta i dati. Utilizzate questo canale di comunicazione solo se acconsentite a tale trattamento. In alternativa, potete contattarci in qualsiasi momento per e-mail o telefono.',
+      ),
+
+      h2('Contenuti incorporati (YouTube)'),
+      p(
+        'Il nostro sito web può contenere contenuti incorporati di fornitori terzi, ad esempio video di YouTube. Quando accedete a tali contenuti, i dati possono essere trasmessi al rispettivo fornitore terzo, in particolare l’indirizzo IP, le informazioni sul dispositivo e i dati di utilizzo.',
+      ),
+      p(
+        'Ove possibile, utilizziamo integrazioni rispettose della privacy oppure attiviamo i contenuti solo dopo aver ricevuto il vostro consenso.',
+      ),
+      p(
+        'Se il servizio non è tecnicamente necessario, la base giuridica è il vostro consenso ai sensi dell’art. 6, par. 1, lett. a del GDPR.',
+      ),
+
+      h2('Caratteri tipografici'),
+      p(
+        'I caratteri tipografici utilizzati su questo sito web sono integrati localmente. Non vengono trasmessi dati a fornitori esterni.',
+      ),
+
+      h2('Cookie e tecnologie analoghe'),
+      p(
+        'Il nostro sito web può utilizzare cookie e tecnologie analoghe. I cookie sono piccoli file memorizzati sul vostro dispositivo.',
+      ),
+      p(
+        'Distinguiamo tra cookie tecnicamente necessari e cookie facoltativi. I cookie tecnicamente necessari sono indispensabili per il funzionamento del sito web. Utilizziamo cookie facoltativi, ad esempio per analisi, marketing o contenuti incorporati, solo con il vostro consenso.',
+      ),
+      p(
+        'Potete modificare o revocare le vostre impostazioni relative ai cookie tramite il banner dei cookie o le impostazioni sulla privacy del sito web. Alla prima visita vi chiediamo di esprimere la vostra scelta tramite un banner; potete modificarla in qualsiasi momento tramite il link «Impostazioni dei cookie» nel piè di pagina.',
+      ),
+
+      h2('Destinatari dei dati'),
+      p(
+        'I dati personali vengono comunicati a terzi solo quando ciò è necessario per gestire la vostra richiesta, adempiere un contratto, fornire tecnicamente il sito web, rispettare obblighi di legge o tutelare legittimi interessi.',
+      ),
+      p('I destinatari possono includere in particolare:'),
+      p(
+        'united-domains AG in qualità di fornitore di hosting, fornitori di servizi IT e hosting, fornitori di servizi di comunicazione, Superchat, consulenti fiscali, fornitori di servizi di pagamento o logistica e autorità, qualora sussista un obbligo di legge.',
+      ),
+
+      h2('Periodo di conservazione'),
+      p(
+        'Conserviamo i dati personali solo per il tempo necessario alla relativa finalità. Successivamente, i dati vengono cancellati, salvo che sussistano obblighi di conservazione previsti dalla legge.',
+      ),
+      p(
+        'I documenti commerciali e fiscali possono essere conservati più a lungo in adempimento agli obblighi di conservazione previsti dalla legge.',
+      ),
+
+      h2('I vostri diritti'),
+      p('Ai sensi del GDPR, avete i seguenti diritti:'),
+      p(
+        'diritto di accesso, rettifica, cancellazione, limitazione del trattamento e portabilità dei dati, diritto di revocare i consensi prestati e diritto di opporvi a determinati trattamenti.',
+      ),
+      p('Per esercitare i vostri diritti, potete contattarci in qualsiasi momento.'),
+
+      h2('Diritto di reclamo'),
+      p(
+        'Avete il diritto di proporre reclamo a un’autorità di controllo per la protezione dei dati se ritenete che il trattamento dei vostri dati personali violi la normativa in materia di protezione dei dati.',
+      ),
+      p(
+        'Può essere competente, in particolare, l’autorità di controllo per la protezione dei dati del luogo di residenza, del luogo di lavoro o della sede della nostra azienda.',
+      ),
+
+      h2('Data di aggiornamento e modifiche'),
+      p('La presente informativa sulla privacy è in vigore da: novembre 2026'),
+      p(
+        'Ci riserviamo il diritto di modificare la presente informativa sulla privacy qualora cambino i requisiti di legge, le funzionalità tecniche o i fornitori di servizi utilizzati.',
+      ),
+    ],
+  },
+  agb: {
+    title: 'Condizioni generali di contratto',
+    blocks: [
+      p('Sicitalia – titolare Carmelo Marotta\nBeckerfelderstr. 96 – 47269 Duisburg\nAggiornate a: dicembre 2025'),
+
+      h2('Ambito di applicazione'),
+      p(
+        'Le presenti Condizioni generali di contratto si applicano a tutti i contratti di vendita e fornitura di merci da parte di Sicitalia, indipendentemente dal canale di vendita (agente esterno, personale interno, e-mail, telefono, ordine scritto, ritiro di persona o richiesta tramite il sito web). Le nostre offerte sono rivolte prevalentemente a clienti professionali (B2B). Sono possibili ordini da parte di consumatori (§ 13 BGB), ai quali si applicano le disposizioni di legge a tutela dei consumatori. Eventuali condizioni difformi si applicano solo se confermate per iscritto.',
+      ),
+
+      h2('Conclusione del contratto'),
+      p(
+        'Il contratto si conclude solo dopo che abbiamo esaminato una richiesta e trasmesso un’offerta vincolante o una conferma d’ordine. Il sito web non consente acquisti diretti; serve esclusivamente a fornire informazioni e a consentire di richiedere un’offerta o un appuntamento. Tutte le informazioni, le fotografie e i prezzi sono indicativi e non vincolanti.',
+      ),
+
+      h2('Prezzi'),
+      p(
+        'Tutti i prezzi si intendono al netto dell’IVA prevista dalla legge, salvo che si tratti di una transazione B2C. Le quantità minime d’ordine variano in base alla zona di consegna e al tipo di merce e saranno comunicate dal personale interno o dagli agenti esterni. Ci riserviamo il diritto di modificare i prezzi e di correggere eventuali errori.',
+      ),
+
+      h2('Pagamento'),
+      p(
+        'Se concordato, i pagamenti vengono effettuati in anticipo, tramite fattura o PayPal. Le fatture devono essere saldate entro i termini indicati. In caso di ritardo nel pagamento si applicano gli interessi moratori previsti dalla legge; le ulteriori consegne possono essere sospese.',
+      ),
+
+      h2('Consegna e passaggio del rischio'),
+      p(
+        'Le consegne vengono effettuate all’interno della Germania; le consegne nei Paesi limitrofi sono possibili solo previo accordo. I prodotti surgelati vengono consegnati con mezzi propri, mentre per i prodotti secchi possono essere utilizzati anche fornitori di servizi (DHL ecc.). Il rischio passa:',
+      ),
+      ul(['B2B: al momento dell’uscita della merce dal nostro magazzino', 'B2C: solo al momento della consegna al consumatore']),
+      p('I tempi di consegna sono indicativi, salvo espressa garanzia.'),
+
+      h2('Resi, recesso e reclami'),
+      p(
+        'I resi sono possibili solo per confezioni sigillate, se è possibile dimostrare il mantenimento della catena del freddo. Il diritto di recesso (volontario per i rapporti B2B e previsto dalla legge per i rapporti B2C) può essere esercitato fino al giorno della consegna; può essere applicata una commissione di gestione. I reclami devono essere comunicati immediatamente e, al più tardi, entro 24 ore dalla consegna.',
+      ),
+
+      h2('Riserva di proprietà'),
+      p(
+        'La merce rimane di proprietà di Sicitalia fino al pagamento integrale. Possiamo far valere in qualsiasi momento i nostri diritti derivanti dalla riserva di proprietà.',
+      ),
+
+      h2('Responsabilità'),
+      p(
+        'Rispondiamo in caso di dolo e colpa grave. In caso di colpa lieve, rispondiamo solo per la violazione di obblighi contrattuali essenziali e limitatamente ai danni tipici e prevedibili. È esclusa la responsabilità per lucro cessante e danni consequenziali (salvo nei rapporti B2C).',
+      ),
+
+      h2('Protezione dei dati'),
+      p(
+        'I dati personali sono trattati esclusivamente in conformità alla nostra informativa sulla privacy e utilizzati solo per i contatti, la gestione dei contratti e le consegne.',
+      ),
+
+      h2('Legge applicabile e foro competente'),
+      p(
+        'Si applica il diritto tedesco (con esclusione della Convenzione delle Nazioni Unite sui contratti di vendita internazionale di merci). Per gli imprenditori, il foro competente è Duisburg. Per i consumatori si applicano le disposizioni di legge.',
+      ),
+
+      h2('Clausola di salvaguardia'),
+      p(
+        'Qualora una clausola sia inefficace, ciò non pregiudica la validità delle restanti disposizioni. La clausola inefficace sarà sostituita da una disposizione giuridicamente valida che si avvicini il più possibile alla finalità economica perseguita.',
+      ),
+
+      h2('Nota applicabile all’intera catena di fatturazione'),
+      p('Si applicano esclusivamente le Condizioni generali di contratto vigenti e le presenti integrazioni.'),
+      p(
+        'Le nostre Condizioni generali di contratto si applicano automaticamente anche alle operazioni future. Le condizioni difformi del cliente si applicano solo previo consenso scritto.',
+      ),
+      p(
+        'Possiamo cedere i crediti derivanti dai contratti. Si applica esclusivamente il diritto tedesco. A nostra scelta, il foro competente è quello della sede aziendale oppure Francoforte sul Meno.',
+      ),
+      p('In caso di ritardo nel pagamento, tutti i crediti scaduti diventano immediatamente esigibili.'),
+      p(
+        'Siamo autorizzati a esercitare il diritto di riserva di proprietà senza una preventiva dichiarazione di recesso.',
+      ),
+      p('Tutti i pagamenti devono essere effettuati esclusivamente sul seguente conto bancario:'),
+      p('AKTIVBANK AG\nHerriotstraße 1\n60528 Frankfurt am Main'),
+      p('A tale istituto abbiamo ceduto i nostri crediti attuali e futuri.'),
+      p(
+        'È esclusa la compensazione da parte del cliente, salvo che i crediti siano incontestati o accertati con sentenza passata in giudicato.',
+      ),
+      p('Duisburg, 01.12.2025'),
+    ],
+  },
+  tdb: {
+    title: 'Come ottenere le schede tecniche (TDB)',
+    blocks: [
+      h2('Un tuo obbligo, un nostro servizio'),
+      p(
+        'In qualità di operatore della ristorazione, sei tenuto per legge a tenere a disposizione in loco le schede tecniche (TDB). Questi documenti vengono richiesti durante i controlli dell’autorità di vigilanza alimentare, dell’ufficio sanitario o dell’associazione professionale e ti tutelano in caso di richieste di chiarimenti o questioni di responsabilità.',
+      ),
+
+      h2('Perché è importante'),
+      p('Le schede tecniche contengono tutte le informazioni pertinenti su:'),
+      ul([
+        'ingredienti e allergeni',
+        'additivi e conservanti',
+        'valori nutrizionali',
+        'indicazioni per la conservazione e la lavorazione',
+        'obblighi di etichettatura (LMIV, LMHV)',
+      ]),
+      p('In questo modo puoi dimostrare in qualsiasi momento di rispettare tutti i requisiti di legge.'),
+
+      h2('Ti semplifichiamo le cose'),
+      p(
+        'Per tutti i prodotti che acquisti da noi, mettiamo gratuitamente a tua disposizione le relative schede tecniche e/o di sicurezza. Puoi richiedercele in qualsiasi momento, in modo rapido e semplice:',
+      ),
+      {
+        type: 'links',
+        links: [
+          { label: 'E-mail', text: 'sales@sicitalia.eu', href: 'mailto:sales@sicitalia.eu' },
+          { label: 'WhatsApp', text: '+49 1590 5730 547', href: 'https://wa.me/4915905730547' },
+          { label: 'Telefono', text: '0800 76225 48 (= 0800 SNACK IT)', href: 'tel:+498007622548' },
+        ],
+      },
+
+      h2('Il nostro consiglio'),
+      p(
+        'Conserva le schede tecniche in formato digitale o stampale e tienile presso la tua attività. Così le avrai subito a portata di mano durante ogni controllo e sarai sempre al sicuro.',
+      ),
+    ],
+  },
+};

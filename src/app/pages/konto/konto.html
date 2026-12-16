@@ -1,7 +1,7 @@
 <app-page-hero
   [title]="title"
   eyebrow="Sicitalia"
-  subtitle="FÜR REGISTRIERTE KUNDEN"
+  [subtitle]="locale.isItalian() ? 'PER I CLIENTI REGISTRATI' : 'FÜR REGISTRIERTE KUNDEN'"
   [image]="images.hero"
   bgPosition="22% 12%"
 />
@@ -13,46 +13,42 @@
         @case ('login') {
           @if (demo) {
             <p class="demo-note" role="note">
-              <strong>Vorschau-Version:</strong> Zugang mit <strong>{{ demoEmail }}</strong> – das
-              Passwortfeld kann leer bleiben.
+              <strong>{{ locale.isItalian() ? 'Versione demo:' : 'Vorschau-Version:' }}</strong> {{ locale.isItalian() ? 'accedi con' : 'Zugang mit' }} <strong>{{ demoEmail }}</strong> – {{ locale.isItalian() ? 'il campo password può restare vuoto.' : 'das Passwortfeld kann leer bleiben.' }}
             </p>
           }
           <p class="form-intro">
-            Melde Dich mit der E-Mail-Adresse und dem Passwort an, die Du bei der Registrierung
-            vergeben hast.
+            {{ locale.isItalian() ? 'Accedi con l’indirizzo e-mail e la password che hai scelto durante la registrazione.' : 'Melde Dich mit der E-Mail-Adresse und dem Passwort an, die Du bei der Registrierung vergeben hast.' }}
           </p>
         }
         @case ('forgot') {
           @if (!done()) {
             <p class="form-intro">
-              Gib Deine E-Mail-Adresse ein. Wenn dazu ein freigeschaltetes Konto besteht, senden wir
-              Dir einen Link zum Zurücksetzen des Passworts.
+              {{ locale.isItalian() ? 'Inserisci il tuo indirizzo e-mail. Se esiste un account attivo, ti invieremo un link per reimpostare la password.' : 'Gib Deine E-Mail-Adresse ein. Wenn dazu ein freigeschaltetes Konto besteht, senden wir Dir einen Link zum Zurücksetzen des Passworts.' }}
             </p>
           }
         }
         @case ('reset') {
           @if (!done() && !tokenMissing) {
-            <p class="form-intro">Vergib ein neues Passwort für Dein Kundenkonto.</p>
+            <p class="form-intro">{{ locale.isItalian() ? 'Scegli una nuova password per il tuo account cliente.' : 'Vergib ein neues Passwort für Dein Kundenkonto.' }}</p>
           }
         }
       }
 
       @if (mode === 'forgot' && done()) {
         <p class="success-msg" role="status">
-          Wenn zu dieser Adresse ein Konto besteht, ist eine E-Mail mit dem Link unterwegs.
-          Bitte prüfe auch Deinen Spam-Ordner.
+          {{ locale.isItalian() ? 'Se esiste un account associato a questo indirizzo, riceverai un’e-mail con il link. Controlla anche la cartella spam.' : 'Wenn zu dieser Adresse ein Konto besteht, ist eine E-Mail mit dem Link unterwegs. Bitte prüfe auch Deinen Spam-Ordner.' }}
         </p>
       } @else if (mode === 'reset' && done()) {
-        <p class="success-msg" role="status">Dein Passwort wurde geändert.</p>
-        <p class="form-links"><a class="btn btn-primary" routerLink="/anmelden">Jetzt anmelden</a></p>
+        <p class="success-msg" role="status">{{ locale.isItalian() ? 'La password è stata modificata.' : 'Dein Passwort wurde geändert.' }}</p>
+        <p class="form-links"><a class="btn btn-primary" [routerLink]="locale.path('/anmelden')">{{ locale.isItalian() ? 'Accedi' : 'Jetzt anmelden' }}</a></p>
       } @else if (tokenMissing) {
-        <p class="error-msg" role="alert">Dieser Link ist ungültig oder unvollständig.</p>
-        <p class="form-links"><a routerLink="/passwort-vergessen">Neuen Link anfordern</a></p>
+        <p class="error-msg" role="alert">{{ locale.isItalian() ? 'Questo link non è valido o è incompleto.' : 'Dieser Link ist ungültig oder unvollständig.' }}</p>
+        <p class="form-links"><a [routerLink]="locale.path('/passwort-vergessen')">{{ locale.isItalian() ? 'Richiedi un nuovo link' : 'Neuen Link anfordern' }}</a></p>
       } @else {
         <form (ngSubmit)="submit()" novalidate>
           @if (mode !== 'reset') {
             <div class="form-group">
-              <label for="konto-email">E-Mail-Adresse</label>
+              <label for="konto-email">{{ locale.isItalian() ? 'Indirizzo e-mail' : 'E-Mail-Adresse' }}</label>
               <input
                 id="konto-email"
                 type="email"
@@ -66,7 +62,7 @@
 
           @if (mode !== 'forgot') {
             <div class="form-group">
-              <label for="konto-password">{{ mode === 'reset' ? 'Neues Passwort' : 'Passwort' }}</label>
+              <label for="konto-password">{{ locale.isItalian() ? (mode === 'reset' ? 'Nuova password' : 'Password') : (mode === 'reset' ? 'Neues Passwort' : 'Passwort') }}</label>
               <div class="password-field">
                 <input
                   id="konto-password"
@@ -77,18 +73,18 @@
                   required
                 />
                 <button type="button" class="toggle" (click)="showPassword.set(!showPassword())">
-                  {{ showPassword() ? 'Verbergen' : 'Anzeigen' }}
+                  {{ locale.isItalian() ? (showPassword() ? 'Nascondi' : 'Mostra') : (showPassword() ? 'Verbergen' : 'Anzeigen') }}
                 </button>
               </div>
               @if (mode === 'reset') {
-                <p class="form-hint">Mindestens 10 Zeichen.</p>
+                <p class="form-hint">{{ locale.isItalian() ? 'Almeno 10 caratteri.' : 'Mindestens 10 Zeichen.' }}</p>
               }
             </div>
           }
 
           @if (mode === 'reset') {
             <div class="form-group">
-              <label for="konto-password-repeat">Passwort wiederholen</label>
+              <label for="konto-password-repeat">{{ locale.isItalian() ? 'Ripeti la password' : 'Passwort wiederholen' }}</label>
               <input
                 id="konto-password-repeat"
                 [type]="showPassword() ? 'text' : 'password'"
@@ -98,7 +94,7 @@
                 required
               />
               @if (passwordRepeat && !passwordsMatch) {
-                <p class="form-hint">Die Passwörter stimmen nicht überein.</p>
+                <p class="form-hint">{{ locale.isItalian() ? 'Le password non coincidono.' : 'Die Passwörter stimmen nicht überein.' }}</p>
               }
             </div>
           }
@@ -109,19 +105,19 @@
 
           <button type="submit" class="btn btn-primary btn-full" [disabled]="!formValid || busy()">
             @switch (mode) {
-              @case ('login') { Anmelden }
-              @case ('forgot') { Link anfordern }
-              @default { Passwort speichern }
+              @case ('login') { {{ locale.isItalian() ? 'Accedi' : 'Anmelden' }} }
+              @case ('forgot') { {{ locale.isItalian() ? 'Richiedi link' : 'Link anfordern' }} }
+              @default { {{ locale.isItalian() ? 'Salva password' : 'Passwort speichern' }} }
             }
           </button>
         </form>
 
         <p class="form-links">
           @if (mode === 'login') {
-            <a routerLink="/passwort-vergessen">Passwort vergessen?</a>
-            <span>Noch kein Kunde? <a routerLink="/" fragment="kunde-werden">Kunde werden</a></span>
+            <a [routerLink]="locale.path('/passwort-vergessen')">{{ locale.isItalian() ? 'Password dimenticata?' : 'Passwort vergessen?' }}</a>
+            <span>{{ locale.isItalian() ? 'Non sei ancora cliente?' : 'Noch kein Kunde?' }} <a [routerLink]="locale.path('/')" fragment="kunde-werden">{{ locale.isItalian() ? 'Diventa cliente' : 'Kunde werden' }}</a></span>
           } @else {
-            <a routerLink="/anmelden">Zurück zur Anmeldung</a>
+            <a [routerLink]="locale.path('/anmelden')">{{ locale.isItalian() ? 'Torna all’accesso' : 'Zurück zur Anmeldung' }}</a>
           }
         </p>
       }

@@ -317,6 +317,11 @@
   text-transform: uppercase;
 }
 
+.hero-title--single {
+  white-space: nowrap;
+  font-size: clamp(1.5rem, 5.2vw, 4.2rem);
+}
+
 .hero-line {
   display: block;
   overflow: hidden;

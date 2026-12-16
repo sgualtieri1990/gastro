@@ -2,39 +2,38 @@
   <div class="container footer-grid">
     <div class="footer-newsletter" appScrollReveal>
       <p class="footer-brand-label">Sicitalia</p>
-      <h2 class="footer-title">Kontaktieren Sie uns</h2>
+      <h2 class="footer-title">{{ locale.isItalian() ? 'Contattaci' : 'Kontaktieren Sie uns' }}</h2>
 
       @if (submitted) {
-        <p class="footer-success">Vielen Dank! Wir melden uns in Kürze bei Ihnen.</p>
+        <p class="footer-success">{{ locale.isItalian() ? 'Grazie! Ti ricontatteremo al più presto.' : 'Vielen Dank! Wir melden uns in Kürze bei Ihnen.' }}</p>
       } @else {
         <form class="newsletter-form" (ngSubmit)="onSubmit()">
           <div class="form-field">
-            <label for="footer-email">E-Mail *</label>
+            <label for="footer-email">{{ locale.isItalian() ? 'E-mail *' : 'E-Mail *' }}</label>
             <input
               id="footer-email"
               type="email"
               [(ngModel)]="email"
               name="email"
               required
-              placeholder="ihre@email.de"
+              [placeholder]="locale.isItalian() ? 'tua@email.it' : 'ihre@email.de'"
             />
           </div>
           <label class="consent-label">
             <input type="checkbox" [(ngModel)]="consent" name="consent" required />
             <span>
-              Ich stimme zu, dass Sicitalia mich per E-Mail über Produkte und Aktionen für
-              Gastronomiebetriebe informiert. Eine Abmeldung ist jederzeit möglich. *
+              {{ locale.isItalian() ? 'Acconsento a ricevere via e-mail informazioni su prodotti e promozioni per il settore della ristorazione. Posso annullare l’iscrizione in qualsiasi momento. *' : 'Ich stimme zu, dass Sicitalia mich per E-Mail über Produkte und Aktionen für Gastronomiebetriebe informiert. Eine Abmeldung ist jederzeit möglich. *' }}
             </span>
           </label>
           <button type="submit" class="btn btn-primary" [disabled]="!email || !consent">
-            Anmelden
+            {{ locale.isItalian() ? 'Iscriviti' : 'Anmelden' }}
           </button>
         </form>
       }
     </div>
 
     <div class="footer-info" id="impressum" appScrollReveal [appScrollRevealDelay]="100">
-      <h3>Impressum</h3>
+      <h3>{{ locale.isItalian() ? 'Contatti' : 'Impressum' }}</h3>
       <p>
         <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
       </p>
@@ -71,10 +70,10 @@
     <div class="footer-legal" appScrollReveal [appScrollRevealDelay]="200">
       <ul>
         @for (link of legalLinks; track link.href) {
-          <li><a [routerLink]="link.href">{{ link.label }}</a></li>
+          <li><a [routerLink]="localizedPath(link.href)">{{ localizedLegalLabel(link.label) }}</a></li>
         }
         <li>
-          <a href="#cookie-einstellungen" (click)="openCookieSettings($event)">Cookie-Einstellungen</a>
+          <a href="#cookie-einstellungen" (click)="openCookieSettings($event)">{{ locale.isItalian() ? 'Impostazioni cookie' : 'Cookie-Einstellungen' }}</a>
         </li>
       </ul>
     </div>
@@ -82,7 +81,7 @@
 
   <div class="footer-bottom">
     <div class="container">
-      <p>&copy; {{ currentYear }} Sicitalia – So schmeckt der Süden. Alle Rechte vorbehalten.</p>
+      <p>&copy; {{ currentYear }} Sicitalia – {{ locale.isItalian() ? 'I sapori del Sud.' : 'So schmeckt der Süden.' }} {{ locale.isItalian() ? 'Tutti i diritti riservati.' : 'Alle Rechte vorbehalten.' }}</p>
     </div>
   </div>
 </footer>

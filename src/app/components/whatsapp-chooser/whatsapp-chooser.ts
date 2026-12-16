@@ -1,6 +1,7 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { CONTACT } from '../../data/site-content';
 import { WhatsappChooserService } from '../../services/whatsapp-chooser.service';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-whatsapp-chooser',
@@ -9,6 +10,7 @@ import { WhatsappChooserService } from '../../services/whatsapp-chooser.service'
 })
 export class WhatsappChooser {
   readonly chooser = inject(WhatsappChooserService);
+  readonly locale = inject(LocaleService);
   readonly phone = CONTACT.phone;
   readonly phoneHref = CONTACT.phoneHref;
 

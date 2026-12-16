@@ -1,4 +1,5 @@
-import { Component, computed, model, signal } from '@angular/core';
+import { Component, computed, inject, model, signal } from '@angular/core';
+import { LocaleService } from '../../services/locale.service';
 
 interface CalendarCell {
   key: string;
@@ -10,8 +11,9 @@ interface CalendarCell {
   today: boolean;
 }
 
-const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-const MONTHS = [
+const WEEKDAYS_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const WEEKDAYS_IT = ['Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa', 'Do'];
+const MONTHS_DE = [
   'Januar',
   'Februar',
   'März',
@@ -24,6 +26,10 @@ const MONTHS = [
   'Oktober',
   'November',
   'Dezember',
+];
+const MONTHS_IT = [
+  'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+  'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre',
 ];
 
 const TIME_SLOTS = [
@@ -68,10 +74,13 @@ function addDays(date: Date, days: number): Date {
   styleUrl: './appointment-picker.css',
 })
 export class AppointmentPicker {
+  readonly locale = inject(LocaleService);
   readonly selectedDate = model<Date | null>(null);
   readonly selectedTime = model<string | null>(null);
 
-  readonly weekdays = WEEKDAYS;
+  get weekdays(): string[] {
+    return this.locale.isItalian() ? WEEKDAYS_IT : WEEKDAYS_DE;
+  }
   readonly timeSlots = TIME_SLOTS;
 
   private readonly viewMonth = signal(this.startOfMonth(new Date()));
@@ -79,7 +88,8 @@ export class AppointmentPicker {
 
   readonly monthLabel = computed(() => {
     const view = this.viewMonth();
-    return `${MONTHS[view.getMonth()]} ${view.getFullYear()}`;
+    const months = this.locale.isItalian() ? MONTHS_IT : MONTHS_DE;
+    return `${months[view.getMonth()]} ${view.getFullYear()}`;
   });
 
   readonly canGoPrev = computed(() => {
@@ -126,12 +136,14 @@ export class AppointmentPicker {
       return '';
     }
 
-    return `${date.toLocaleDateString('de-DE', {
+    const dateLocale = this.locale.isItalian() ? 'it-IT' : 'de-DE';
+    const suffix = this.locale.isItalian() ? '' : ' Uhr';
+    return `${date.toLocaleDateString(dateLocale, {
       weekday: 'long',
       day: '2-digit',
       month: 'long',
       year: 'numeric',
-    })} · ${time} Uhr`;
+    })} · ${time}${suffix}`;
   });
 
   prevMonth(): void {

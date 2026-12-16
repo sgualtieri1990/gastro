@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { PageHero } from '../../components/page-hero/page-hero';
 import { CONTACT, IMAGES } from '../../data/site-content';
 import { AuthService } from '../../services/auth.service';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-kundenbereich',
@@ -13,6 +14,7 @@ import { AuthService } from '../../services/auth.service';
 export class Kundenbereich {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  readonly locale = inject(LocaleService);
 
   readonly images = IMAGES;
   readonly contact = CONTACT;
@@ -38,6 +40,6 @@ export class Kundenbereich {
 
   async logout(): Promise<void> {
     await this.auth.logout();
-    await this.router.navigateByUrl('/');
+    await this.router.navigateByUrl(this.locale.path('/'));
   }
 }

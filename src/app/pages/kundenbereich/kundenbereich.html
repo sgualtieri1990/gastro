@@ -1,7 +1,7 @@
 <app-page-hero
-  title="Kundenbereich"
+  [title]="locale.isItalian() ? 'Area clienti' : 'Kundenbereich'"
   eyebrow="Sicitalia"
-  subtitle="DEINE PREISE · DEINE DATEN"
+  [subtitle]="locale.isItalian() ? 'I TUOI PREZZI · I TUOI DATI' : 'DEINE PREISE · DEINE DATEN'"
   [image]="images.hero"
   bgPosition="22% 12%"
 />
@@ -11,14 +11,14 @@
     @if (user(); as u) {
       <div class="dashboard">
         <div class="glass-panel panel welcome-panel">
-          <p class="eyebrow">Willkommen</p>
-          <h2 class="welcome">Willkommen, lieber {{ u.company }}</h2>
-          <p class="person">Angemeldet als {{ u.firstName }} {{ u.lastName }} · {{ u.email }}</p>
-          <button type="button" class="btn btn-outline" (click)="logout()">Abmelden</button>
+          <p class="eyebrow">{{ locale.isItalian() ? 'Benvenuto' : 'Willkommen' }}</p>
+          <h2 class="welcome">{{ locale.isItalian() ? 'Benvenuta/o,' : 'Willkommen,' }} {{ u.company }}</h2>
+          <p class="person">{{ locale.isItalian() ? 'Accesso effettuato come' : 'Angemeldet als' }} {{ u.firstName }} {{ u.lastName }} · {{ u.email }}</p>
+          <button type="button" class="btn btn-outline" (click)="logout()">{{ locale.isItalian() ? 'Esci' : 'Abmelden' }}</button>
         </div>
 
         <div class="glass-panel panel">
-          <h3>Interne Kataloge &amp; Artikellisten</h3>
+          <h3>{{ locale.isItalian() ? 'Cataloghi e listini riservati' : 'Interne Kataloge &amp; Artikellisten' }}</h3>
           @if (downloads().length) {
             <ul class="catalogs">
               @for (item of downloads(); track item.id) {
@@ -27,62 +27,60 @@
                     <img [src]="item.image" alt="" loading="lazy" />
                   }
                   <strong>{{ item.label }}</strong>
-                  <a class="btn btn-primary" [href]="item.url" download>Herunterladen</a>
+                  <a class="btn btn-primary" [href]="item.url" download>{{ locale.isItalian() ? 'Scarica' : 'Herunterladen' }}</a>
                 </li>
               }
             </ul>
           } @else {
             <p>
-              Deine Kataloge und Preislisten stellen wir Dir hier bereit. Sobald sie vorliegen, erscheinen
-              sie an dieser Stelle – oder frag uns direkt:
+              {{ locale.isItalian() ? 'Metteremo qui a tua disposizione cataloghi e listini. Saranno visibili non appena disponibili. Per informazioni, contattaci:' : 'Deine Kataloge und Preislisten stellen wir Dir hier bereit. Sobald sie vorliegen, erscheinen sie an dieser Stelle – oder frag uns direkt:' }}
               <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>.
             </p>
           }
         </div>
 
         <div class="glass-panel panel">
-          <h3>Portfolio mit Preisen</h3>
+          <h3>{{ locale.isItalian() ? 'Portfolio e listino prezzi' : 'Portfolio mit Preisen' }}</h3>
           <p>
-            Das gesamte Sortiment mit Artikelnummern, Gebinden und Deinen Preisen – jederzeit online
-            durchsuchbar.
+            {{ locale.isItalian() ? 'L’intero assortimento, con codici articolo, confezioni e il tuo listino prezzi, consultabile online in qualsiasi momento.' : 'Das gesamte Sortiment mit Artikelnummern, Gebinden und Deinen Preisen – jederzeit online durchsuchbar.' }}
           </p>
           <p class="actions">
-            <a class="btn btn-primary" routerLink="/produktportfolio">Portfolio ansehen</a>
+            <a class="btn btn-primary" [routerLink]="locale.path('/produktportfolio')">{{ locale.isItalian() ? 'Visualizza portfolio' : 'Portfolio ansehen' }}</a>
           </p>
         </div>
 
         <div class="glass-panel panel">
-          <h3>Deine Angaben</h3>
+          <h3>{{ locale.isItalian() ? 'I tuoi dati' : 'Deine Angaben' }}</h3>
           <dl class="facts">
-            <dt>E-Mail (Anmeldung)</dt>
+            <dt>{{ locale.isItalian() ? 'E-mail (accesso)' : 'E-Mail (Anmeldung)' }}</dt>
             <dd>{{ u.email }}</dd>
             @if (u.profile.billingEmail) {
-              <dt>E-Mail Rechnung</dt>
+              <dt>{{ locale.isItalian() ? 'E-mail fatturazione' : 'E-Mail Rechnung' }}</dt>
               <dd>{{ u.profile.billingEmail }}</dd>
             }
             @if (u.profile.phone) {
-              <dt>Telefon</dt>
+              <dt>{{ locale.isItalian() ? 'Telefono' : 'Telefon' }}</dt>
               <dd>{{ u.profile.phone }}</dd>
             }
             @if (address().length) {
-              <dt>Geschäftsadresse</dt>
+              <dt>{{ locale.isItalian() ? 'Indirizzo aziendale' : 'Geschäftsadresse' }}</dt>
               <dd>@for (line of address(); track $index) {<span>{{ line }}</span>}</dd>
             }
             @if (deliveryAddress().length) {
-              <dt>Lieferadresse</dt>
+              <dt>{{ locale.isItalian() ? 'Indirizzo di consegna' : 'Lieferadresse' }}</dt>
               <dd>@for (line of deliveryAddress(); track $index) {<span>{{ line }}</span>}</dd>
             }
             @if (billingAddress().length) {
-              <dt>Rechnungsadresse</dt>
+              <dt>{{ locale.isItalian() ? 'Indirizzo di fatturazione' : 'Rechnungsadresse' }}</dt>
               <dd>@for (line of billingAddress(); track $index) {<span>{{ line }}</span>}</dd>
             }
             @if (u.profile.vatId) {
-              <dt>USt-IdNr.</dt>
+              <dt>{{ locale.isItalian() ? 'Partita IVA' : 'USt-IdNr.' }}</dt>
               <dd>{{ u.profile.vatId }}</dd>
             }
           </dl>
           <p class="note">
-            Möchtest Du Angaben ändern? Schreib uns kurz an
+            {{ locale.isItalian() ? 'Vuoi modificare i tuoi dati? Scrivici a' : 'Möchtest Du Angaben ändern? Schreib uns kurz an' }}
             <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>.
           </p>
         </div>

@@ -2,11 +2,13 @@ import { ViewportScroller } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavItem } from '../data/site-content';
+import { LocaleService } from './locale.service';
 
 @Injectable({ providedIn: 'root' })
 export class ScrollNavService {
   private readonly router = inject(Router);
   private readonly scroller = inject(ViewportScroller);
+  private readonly locale = inject(LocaleService);
 
   navigate(item: NavItem): void {
     if (item.external) {
@@ -20,11 +22,11 @@ export class ScrollNavService {
 
     if (item.path === '/') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      void this.router.navigateByUrl('/');
+      void this.router.navigateByUrl(this.locale.path('/'));
       return;
     }
 
-    void this.router.navigate([item.path]);
+    void this.router.navigateByUrl(this.locale.path(item.path));
   }
 
   scrollTo(fragment: string, _block: ScrollLogicalPosition = 'start'): void {
@@ -57,7 +59,7 @@ export class ScrollNavService {
       return;
     }
 
-    void this.router.navigate(['/'], { fragment }).then(() => {
+    void this.router.navigateByUrl(`${this.locale.path('/')}#${fragment}`).then(() => {
       requestAnimationFrame(() => {
         setTimeout(() => this.scrollTo(fragment, block), 50);
       });
@@ -66,6 +68,6 @@ export class ScrollNavService {
 
   isHomeRoute(): boolean {
     const path = this.router.url.split('#')[0];
-    return path === '/' || path === '';
+    return path === '/' || path === '' || path === '/de' || path === '/it';
   }
 }

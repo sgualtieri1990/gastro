@@ -5,17 +5,17 @@
         <span class="interest-count">{{ interest.count() }}</span>
         <div>
           <p class="interest-title">
-            {{ interest.count() === 1 ? 'Produkt ausgewählt' : 'Produkte ausgewählt' }}
+            {{ locale.isItalian() ? (interest.count() === 1 ? 'prodotto selezionato' : 'prodotti selezionati') : (interest.count() === 1 ? 'Produkt ausgewählt' : 'Produkte ausgewählt') }}
           </p>
-          <p class="interest-subtitle">Sende deine Auswahl unverbindlich an unser Team</p>
+          <p class="interest-subtitle">{{ locale.isItalian() ? 'Invia la tua selezione al nostro team senza impegno' : 'Sende deine Auswahl unverbindlich an unser Team' }}</p>
         </div>
       </div>
 
       <div class="interest-bar-actions">
         <button type="button" class="btn btn-outline btn-sm" (click)="interest.clear()">
-          Auswahl löschen
+          {{ locale.isItalian() ? 'Svuota selezione' : 'Auswahl löschen' }}
         </button>
-        <a routerLink="/termin" class="btn btn-primary btn-sm">Anfrage senden</a>
+        <a [routerLink]="locale.path('/termin')" class="btn btn-primary btn-sm">{{ locale.isItalian() ? 'Invia richiesta' : 'Anfrage senden' }}</a>
       </div>
     </div>
   </aside>

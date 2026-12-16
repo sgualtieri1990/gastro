@@ -258,7 +258,29 @@ export class AuthService {
 }
 
 /** Verständliche Meldungen für die Oberfläche. */
-export function authErrorMessage(code: AuthError): string {
+export function authErrorMessage(code: AuthError, locale: 'de' | 'it' = 'de'): string {
+  if (locale === 'it') {
+    switch (code) {
+      case 'invalid_credentials':
+        return 'L’indirizzo e-mail o la password non sono corretti.';
+      case 'pending':
+        return 'Il tuo account è ancora in fase di verifica. Ti invieremo un’e-mail non appena sarà attivato.';
+      case 'disabled':
+        return 'Questo account non è attivo. Contattaci.';
+      case 'too_many_requests':
+        return 'Troppi tentativi. Attendi qualche minuto e riprova.';
+      case 'weak_password':
+        return 'La password deve contenere almeno 10 caratteri.';
+      case 'invalid_input':
+        return 'Controlla i dati inseriti e riprova.';
+      case 'invalid_token':
+        return 'Questo link non è valido o è scaduto. Richiedine uno nuovo.';
+      case 'network':
+        return 'Il server non è al momento raggiungibile. Riprova più tardi.';
+      default:
+        return 'Si è verificato un errore. Riprova più tardi.';
+    }
+  }
   switch (code) {
     case 'invalid_credentials':
       return 'E-Mail-Adresse oder Passwort stimmen nicht.';

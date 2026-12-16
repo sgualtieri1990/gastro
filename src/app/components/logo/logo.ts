@@ -1,11 +1,12 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-logo',
   imports: [RouterLink],
   template: `
-    <a routerLink="/" class="logo-link" aria-label="Sicitalia – So schmeckt der Süden">
+    <a [routerLink]="locale.path('/')" class="logo-link" [attr.aria-label]="locale.isItalian() ? 'Sicitalia – I sapori del Sud' : 'Sicitalia – So schmeckt der Süden'">
       @if (variant() === 'gold') {
         <span class="logo-img logo-gold" aria-hidden="true"></span>
       } @else {
@@ -58,4 +59,5 @@ import { RouterLink } from '@angular/router';
 })
 export class Logo {
   readonly variant = input<'default' | 'hero' | 'gold'>('default');
+  readonly locale = inject(LocaleService);
 }

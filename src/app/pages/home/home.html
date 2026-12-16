@@ -14,46 +14,51 @@
     <div class="hero-copy">
       <p class="hero-badge hero-anim" style="--d: 0">
         <span class="hero-badge-dot"></span>
-        B2B-Lieferant für Gastronomie &amp; Handel
+        {{ locale.isItalian() ? 'Fornitore B2B per ristorazione e commercio' : 'B2B-Lieferant für Gastronomie &amp; Handel' }}
       </p>
 
-      <h1 class="hero-title">
-        <span class="hero-line"><span class="hero-anim" style="--d: 1">So schmeckt</span></span>
-        <span class="hero-line"><span class="hero-anim" style="--d: 2">der <em>Süden.</em></span></span>
-      </h1>
+      @if (locale.isItalian()) {
+        <h1 class="hero-title hero-title--single">
+          <span class="hero-line"><span class="hero-anim" style="--d: 1">I SAPORI DEL <em>SUD</em></span></span>
+        </h1>
+      } @else {
+        <h1 class="hero-title">
+          <span class="hero-line"><span class="hero-anim" style="--d: 1">So schmeckt</span></span>
+          <span class="hero-line"><span class="hero-anim" style="--d: 2">der <em>Süden.</em></span></span>
+        </h1>
+      }
 
       <p class="hero-sub hero-anim" style="--d: 3">
-        Authentische italienische Spezialitäten – entwickelt für Gastronomie und Handel. Import, Lager
-        und Distribution aus einer Hand.
+        {{ locale.isItalian() ? 'Specialità italiane autentiche, pensate per la ristorazione e il commercio. Importazione, magazzino e distribuzione in un unico servizio.' : 'Authentische italienische Spezialitäten – entwickelt für Gastronomie und Handel. Import, Lager und Distribution aus einer Hand.' }}
       </p>
 
       <div class="hero-actions hero-anim" style="--d: 4">
-        <a href="/#b2b-katalog" class="btn btn-primary btn-lg" (click)="scrollTo($event, 'b2b-katalog')">
-          Produktkatalog mit Preisen
+        <a [href]="locale.path('/')" class="btn btn-primary btn-lg" (click)="scrollTo($event, 'b2b-katalog')">
+          {{ locale.isItalian() ? 'Catalogo prodotti con prezzi' : 'Produktkatalog mit Preisen' }}
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
         <button type="button" class="btn btn-ghost-light btn-lg" (click)="openWhatsapp()">
-          Kontaktieren Sie uns!
+          {{ locale.isItalian() ? 'Contattaci!' : 'Kontaktieren Sie uns!' }}
         </button>
       </div>
 
       <ul class="hero-trust hero-anim" style="--d: 5">
-        <li><strong>Seit 2009</strong><span>am Markt</span></li>
-        <li><strong>Tausende</strong><span>Kunden</span></li>
-        <li><strong>Tiefgekühlt</strong><span>DE-weit geliefert</span></li>
+        <li><strong>{{ locale.isItalian() ? 'Dal 2009' : 'Seit 2009' }}</strong><span>{{ locale.isItalian() ? 'sul mercato' : 'am Markt' }}</span></li>
+        <li><strong>{{ locale.isItalian() ? 'Migliaia' : 'Tausende' }}</strong><span>{{ locale.isItalian() ? 'di clienti' : 'Kunden' }}</span></li>
+        <li><strong>{{ locale.isItalian() ? 'Surgelati' : 'Tiefgekühlt' }}</strong><span>{{ locale.isItalian() ? 'consegne in tutta la Germania' : 'DE-weit geliefert' }}</span></li>
       </ul>
     </div>
   </div>
 
-  <a href="/#was-ist-sicitalia" class="hero-scroll" (click)="scrollTo($event, 'was-ist-sicitalia')" aria-label="Weiter scrollen">
+  <a [href]="locale.path('/')" class="hero-scroll" (click)="scrollTo($event, 'was-ist-sicitalia')" [attr.aria-label]="locale.isItalian() ? 'Scorri verso il basso' : 'Weiter scrollen'">
     <span></span>
   </a>
 </section>
 
 <!-- ═══ SORTIMENT-LEISTE ═══ -->
-<section class="keyword-strip" aria-label="Sortiment im Überblick">
+<section class="keyword-strip" [attr.aria-label]="locale.isItalian() ? 'Panoramica dei prodotti' : 'Sortiment im Überblick'">
   <div class="container">
     <app-keyword-typewriter [words]="heroKeywords" />
   </div>
@@ -83,11 +88,11 @@
   <div class="container">
     <header class="section-head section-head--split" appScrollReveal>
       <div>
-        <p class="eyebrow">Die Favoriten</p>
-        <h2 class="display">Unsere <em>Bestseller.</em></h2>
+        <p class="eyebrow">{{ locale.isItalian() ? 'I preferiti' : 'Die Favoriten' }}</p>
+        <h2 class="display">{{ locale.isItalian() ? 'I nostri' : 'Unsere' }} <em>{{ locale.isItalian() ? 'bestseller.' : 'Bestseller.' }}</em></h2>
       </div>
-      <a href="/#b2b-katalog" class="link-arrow" (click)="scrollTo($event, 'b2b-katalog')">
-        Preise im Katalog ansehen
+      <a [href]="locale.path('/')" class="link-arrow" (click)="scrollTo($event, 'b2b-katalog')">
+        {{ locale.isItalian() ? 'Consulta i prezzi nel catalogo' : 'Preise im Katalog ansehen' }}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
     </header>
@@ -105,9 +110,9 @@
           <p class="king-tagline">{{ king.tagline }}</p>
           <h3>{{ king.name }}</h3>
           <p class="king-sales">
-            <span class="king-sales-over">Über</span>
+            <span class="king-sales-over">{{ locale.isItalian() ? 'Oltre' : 'Über' }}</span>
             <strong [appCountUp]="king.delivered">0</strong>
-            <span>Mal geliefert</span>
+            <span>{{ locale.isItalian() ? 'consegne' : 'Mal geliefert' }}</span>
           </p>
           <p class="king-desc">{{ king.description }}</p>
           <ul class="king-facts">
@@ -126,14 +131,12 @@
   <div class="network-bg" aria-hidden="true"></div>
   <div class="container network-grid">
     <div class="network-copy">
-      <p class="eyebrow eyebrow--light" appScrollReveal>Import · Lager · Distribution</p>
+      <p class="eyebrow eyebrow--light" appScrollReveal>{{ locale.isItalian() ? 'Importazione · Magazzino · Distribuzione' : 'Import · Lager · Distribution' }}</p>
       <h2 class="display display--light" appScrollReveal [appScrollRevealDelay]="80">
-        Vom Süden Italiens <em>bis in Deine Küche.</em>
+        {{ locale.isItalian() ? 'Dal Sud Italia' : 'Vom Süden Italiens' }} <em>{{ locale.isItalian() ? 'fino alla tua cucina.' : 'bis in Deine Küche.' }}</em>
       </h2>
       <p class="lead lead--light" appScrollReveal [appScrollRevealDelay]="160">
-        Als einer der erfolgreichsten Lieferanten Süditaliens in Deutschland beliefern wir
-        Gastronomie und Handel in allen Bundesländern – tiefgekühlt, pünktlich und in immer
-        gleichbleibender Qualität.
+        {{ locale.isItalian() ? 'Siamo tra i fornitori più apprezzati di specialità del Sud Italia in Germania e serviamo ristorazione e commercio in tutte le regioni: prodotti surgelati, consegne puntuali e qualità costante.' : 'Als einer der erfolgreichsten Lieferanten Süditaliens in Deutschland beliefern wir Gastronomie und Handel in allen Bundesländern – tiefgekühlt, pünktlich und in immer gleichbleibender Qualität.' }}
       </p>
 
       <ol class="supply-steps">
@@ -148,8 +151,8 @@
         }
       </ol>
 
-      <a href="/#b2b-katalog" class="btn btn-light btn-lg network-cta" (click)="scrollTo($event, 'b2b-katalog')">
-        Ich möchte auch beliefert werden!
+      <a [href]="locale.path('/')" class="btn btn-light btn-lg network-cta" (click)="scrollTo($event, 'b2b-katalog')">
+        {{ locale.isItalian() ? 'Desidero ricevere le vostre consegne!' : 'Ich möchte auch beliefert werden!' }}
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
@@ -168,27 +171,26 @@
   <div class="container">
     <div class="intro-grid">
     <div class="intro-head" appScrollReveal appReveal="left">
-      <p class="eyebrow">Das ist Sicitalia</p>
-      <h2 class="display">Lieferanten gibt es viele. <em>Ein Partner wie uns ist selten.</em></h2>
+      <p class="eyebrow">{{ locale.isItalian() ? 'Questa è Sicitalia' : 'Das ist Sicitalia' }}</p>
+      <h2 class="display">{{ locale.isItalian() ? 'Di fornitori ce ne sono tanti.' : 'Lieferanten gibt es viele.' }} <em>{{ locale.isItalian() ? 'Un partner come Sicitalia, invece, è una rarità.' : 'Ein Partner wie uns ist selten.' }}</em></h2>
       <p class="lead">
-        Pünktlich liefern kann jeder. Wir kennen deinen Service-Alltag und helfen dir, dein
-        Restaurant erfolgreicher und entspannter zu führen.
+        {{ locale.isItalian() ? 'Consegnare puntualmente è il minimo. Conosciamo la tua quotidianità e ti aiutiamo a gestire il ristorante con più successo e serenità.' : 'Pünktlich liefern kann jeder. Wir kennen deinen Service-Alltag und helfen dir, dein Restaurant erfolgreicher und entspannter zu führen.' }}
       </p>
-      <p class="intro-promise">Mehr Bestellungen servieren.<br />In derselben Zeit.</p>
+      <p class="intro-promise">{{ locale.isItalian() ? 'Servi più ordini.' : 'Mehr Bestellungen servieren.' }}<br />{{ locale.isItalian() ? 'Nello stesso tempo.' : 'In derselben Zeit.' }}</p>
       <div class="intro-actions">
-        <a href="/#b2b-katalog" class="btn btn-primary btn-lg" (click)="scrollTo($event, 'b2b-katalog')">
-          Lass uns Partner werden!
+        <a [href]="locale.path('/')" class="btn btn-primary btn-lg" (click)="scrollTo($event, 'b2b-katalog')">
+          {{ locale.isItalian() ? 'Diventiamo partner!' : 'Lass uns Partner werden!' }}
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
-        <a routerLink="/produktportfolio" class="btn btn-outline btn-lg">Portfolio</a>
+        <a [routerLink]="locale.path('/produktportfolio')" class="btn btn-outline btn-lg">{{ locale.isItalian() ? 'Portfolio' : 'Portfolio' }}</a>
         <a
           class="btn btn-outline btn-lg"
           href="/downloads/portfolio-katalog.pdf"
           download="Portfolio-Katalog.pdf"
         >
-          Portfolio-Katalog als PDF
+          {{ locale.isItalian() ? 'Catalogo portfolio in PDF' : 'Portfolio-Katalog als PDF' }}
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 3v12M6 11l6 6 6-6M4 21h16" />
           </svg>
@@ -197,7 +199,7 @@
     </div>
 
     <div class="intro-panel" appScrollReveal appReveal="right">
-      <p class="intro-panel-label">Was das für dich heißt</p>
+      <p class="intro-panel-label">{{ locale.isItalian() ? 'Cosa significa per te' : 'Was das für dich heißt' }}</p>
       <ol class="value-list">
         @for (point of introPoints; track point; let i = $index) {
           <li appScrollReveal appReveal="up" [appScrollRevealDelay]="i * 110" [style.--i]="i">
@@ -213,7 +215,7 @@
           </li>
         }
       </ol>
-      <p class="intro-closing" appScrollReveal [appScrollRevealDelay]="600">Zusammen wachsen. Jeden einzelnen Tag.</p>
+      <p class="intro-closing" appScrollReveal [appScrollRevealDelay]="600">{{ locale.isItalian() ? 'Cresciamo insieme' : 'Zusammen wachsen' }}</p>
     </div>
     </div>
   </div>
@@ -221,8 +223,8 @@
   <div class="intro-fleet" id="fuer-wen">
     <div class="container">
       <header class="section-head" appScrollReveal>
-        <p class="eyebrow eyebrow--light">Für wen wir liefern</p>
-        <h2 class="display display--light">Ein Lieferant. <em>Fünf Branchen.</em></h2>
+        <p class="eyebrow eyebrow--light">{{ locale.isItalian() ? 'A chi consegniamo' : 'Für wen wir liefern' }}</p>
+        <h2 class="display display--light">{{ locale.isItalian() ? 'Un fornitore.' : 'Ein Lieferant.' }} <em>{{ locale.isItalian() ? 'Cinque settori.' : 'Fünf Branchen.' }}</em></h2>
       </header>
 
       <svg class="fleet-chalk-def" width="0" height="0" aria-hidden="true">
@@ -278,12 +280,10 @@
   <div class="container">
     <div class="b2b-card" id="kunde-werden" appScrollReveal appReveal="up">
       <div class="b2b-copy">
-        <p class="eyebrow eyebrow--light">Kunde werden · kostenlos</p>
-        <h2 class="display display--light">Erhalte kostenlos den Produktkatalog. <em>Mit Preisen.</em></h2>
+        <p class="eyebrow eyebrow--light">{{ locale.isItalian() ? 'Diventa cliente · gratis' : 'Kunde werden · kostenlos' }}</p>
+        <h2 class="display display--light">{{ locale.isItalian() ? 'Ricevi gratis il catalogo prodotti.' : 'Erhalte kostenlos den Produktkatalog.' }} <em>{{ locale.isItalian() ? 'Con listino prezzi.' : 'Mit Preisen.' }}</em></h2>
         <p class="lead lead--light">
-          Du betreibst eine Gastronomie und möchtest mehr echtes Italien in Deinem Betrieb? Fülle das
-          Formular aus, um Dein Kundenkonto zu eröffnen. Wir prüfen Deine Angaben und melden uns zur
-          Freischaltung – mit dem Katalog und Deinen Preisen.
+          {{ locale.isItalian() ? 'Gestisci un’attività di ristorazione e vuoi portare più Italia autentica nel tuo locale? Compila il modulo per aprire il tuo account cliente. Verificheremo i dati e ti ricontatteremo per l’attivazione, con il catalogo completo e il relativo listino prezzi.' : 'Du betreibst eine Gastronomie und möchtest mehr echtes Italien in Deinem Betrieb? Fülle das Formular aus, um Dein Kundenkonto zu eröffnen. Wir prüfen Deine Angaben und melden uns zur Freischaltung – mit dem Katalog inkl. Preise.' }}
         </p>
       </div>
 
@@ -305,15 +305,12 @@
         <div class="b2b-success">
           @if (demo) {
             <p>
-              Vielen Dank, {{ firstName }}! Du bist jetzt <strong>eingeloggt</strong> und kannst Dir
-              Kataloge und das Portfolio mit Preisen ansehen.
+              {{ tr('Vielen Dank,', 'Grazie,') }} {{ firstName }}! {{ tr('Du bist jetzt', 'Ora sei') }} <strong>{{ tr('eingeloggt', 'connesso') }}</strong> {{ tr('und kannst Dir Kataloge und das Portfolio mit Preisen ansehen.', 'e puoi consultare i cataloghi e il portfolio con listini riservati ai clienti.') }}
             </p>
-            <p><a class="btn btn-light" routerLink="/kundenbereich">Zum Kundenbereich</a></p>
+            <p><a class="btn btn-light" [routerLink]="locale.path('/kundenbereich')">{{ locale.isItalian() ? 'Vai all’area clienti' : 'Zum Kundenbereich' }}</a></p>
           } @else {
             <p>
-              Vielen Dank, {{ firstName }}! Wir prüfen Deine Angaben und schalten Dein Kundenkonto frei.
-              Sobald das erledigt ist, erhältst Du eine E-Mail und kannst Dich mit Deiner E-Mail-Adresse
-              und Deinem Passwort im <a routerLink="/anmelden">Kundenbereich</a> anmelden.
+              {{ tr('Vielen Dank,', 'Grazie,') }} {{ firstName }}! {{ tr('Wir prüfen Deine Angaben und schalten Dein Kundenkonto frei. Sobald das erledigt ist, erhältst Du eine E-Mail und kannst Dich mit Deiner E-Mail-Adresse und Deinem Passwort im', 'Verificheremo i dati e attiveremo il tuo account. Riceverai una e-mail e potrai accedere all’') }} <a [routerLink]="locale.path('/anmelden')">{{ tr('Kundenbereich', 'area clienti') }}</a> {{ tr('anmelden.', 'con la tua e-mail e password.') }}
             </p>
           }
         </div>
@@ -338,27 +335,27 @@
           @if (formStep === 0) {
             <div class="b2b-fields">
               <label>
-                Vorname *
+                {{ tr('Vorname *', 'Nome *') }}
                 <input id="b2b-first-name" type="text" name="firstName" [(ngModel)]="firstName" required />
               </label>
               <label>
-                Nachname *
+                {{ tr('Nachname *', 'Cognome *') }}
                 <input id="b2b-last-name" type="text" name="lastName" [(ngModel)]="lastName" required />
               </label>
               <label class="b2b-field--wide">
-                Position in der Firma *
+                {{ tr('Position in der Firma *', 'Ruolo in azienda *') }}
                 <app-wine-select [options]="positions" [(value)]="position" />
               </label>
               <label class="b2b-field--wide">
-                Unternehmensname *
+                {{ tr('Unternehmensname *', 'Ragione sociale *') }}
                 <input id="b2b-company" type="text" name="company" [(ngModel)]="company" required />
               </label>
               <label>
-                Art des Unternehmens *
+                {{ tr('Art des Unternehmens *', 'Tipo di attività *') }}
                 <app-wine-select [options]="businessTypes" [(value)]="businessType" />
               </label>
               <label>
-                Gesellschaftsform *
+                {{ tr('Gesellschaftsform *', 'Forma giuridica *') }}
                 <app-wine-select [options]="legalForms" [(value)]="legalForm" />
               </label>
             </div>
@@ -367,47 +364,45 @@
           @if (formStep === 1) {
             <div class="b2b-fields">
               <label class="b2b-field--wide">
-                Straße *
+                {{ tr('Straße *', 'Via *') }}
                 <input id="b2b-street" type="text" name="street" [(ngModel)]="street" required />
                 <span class="b2b-hint">
-                  Trage hier bitte Deine <strong>Geschäftsadresse</strong> ein, in der sich Dein
-                  <strong>Betrieb</strong> befindet. <strong>Abweichende Liefer- &amp; Rechnungsadressen</strong>
-                  kannst Du in diesem Schritt ergänzen.
+                  {{ tr('Trage hier bitte Deine', 'Inserisci qui l’') }} <strong>{{ tr('Geschäftsadresse', 'indirizzo aziendale') }}</strong> {{ tr('ein, in der sich Dein', 'dove si trova la tua') }} <strong>{{ tr('Betrieb', 'attività') }}</strong>. <strong>{{ tr('Abweichende Liefer- &amp; Rechnungsadressen', 'Indirizzi di consegna e fatturazione diversi') }}</strong> {{ tr('kannst Du in diesem Schritt ergänzen.', 'possono essere aggiunti in questo passaggio.') }}
                 </span>
               </label>
               <label>
-                Hausnummer *
+                {{ tr('Hausnummer *', 'Numero civico *') }}
                 <input id="b2b-house" type="text" name="houseNumber" [(ngModel)]="houseNumber" required />
               </label>
               <label>
-                PLZ *
+                {{ tr('PLZ *', 'CAP *') }}
                 <input id="b2b-zip" type="text" name="zip" [(ngModel)]="zip" required />
               </label>
               <label class="b2b-field--wide">
-                Ort *
+                {{ tr('Ort *', 'Città *') }}
                 <input id="b2b-city" type="text" name="city" [(ngModel)]="city" required />
               </label>
               <label class="b2b-consent b2b-field--wide">
                 <input type="checkbox" name="differentDelivery" [(ngModel)]="differentDelivery" />
-                <span>Abweichende Lieferadresse angeben</span>
+                <span>{{ tr('Abweichende Lieferadresse angeben', 'Indica un indirizzo di consegna diverso') }}</span>
               </label>
               @if (differentDelivery) {
                 <div class="b2b-optional">
                   <div class="b2b-fields">
                     <label class="b2b-field--wide">
-                      Lieferadresse · Straße *
+                      {{ tr('Lieferadresse · Straße *', 'Indirizzo di consegna · Via *') }}
                       <input type="text" name="deliveryStreet" [(ngModel)]="deliveryStreet" required />
                     </label>
                     <label>
-                      Hausnummer *
+                      {{ tr('Hausnummer *', 'Numero civico *') }}
                       <input type="text" name="deliveryHouseNumber" [(ngModel)]="deliveryHouseNumber" required />
                     </label>
                     <label>
-                      PLZ *
+                      {{ tr('PLZ *', 'CAP *') }}
                       <input type="text" name="deliveryZip" [(ngModel)]="deliveryZip" required />
                     </label>
                     <label class="b2b-field--wide">
-                      Ort *
+                      {{ tr('Ort *', 'Città *') }}
                       <input type="text" name="deliveryCity" [(ngModel)]="deliveryCity" required />
                     </label>
                   </div>
@@ -415,25 +410,25 @@
               }
               <label class="b2b-consent b2b-field--wide">
                 <input type="checkbox" name="differentBilling" [(ngModel)]="differentBilling" />
-                <span>Abweichende Rechnungsadresse angeben</span>
+                <span>{{ tr('Abweichende Rechnungsadresse angeben', 'Indica un indirizzo di fatturazione diverso') }}</span>
               </label>
               @if (differentBilling) {
                 <div class="b2b-optional">
                   <div class="b2b-fields">
                     <label class="b2b-field--wide">
-                      Rechnungsadresse · Straße *
+                      {{ tr('Rechnungsadresse · Straße *', 'Indirizzo di fatturazione · Via *') }}
                       <input type="text" name="billingStreet" [(ngModel)]="billingStreet" required />
                     </label>
                     <label>
-                      Hausnummer *
+                      {{ tr('Hausnummer *', 'Numero civico *') }}
                       <input type="text" name="billingHouseNumber" [(ngModel)]="billingHouseNumber" required />
                     </label>
                     <label>
-                      PLZ *
+                      {{ tr('PLZ *', 'CAP *') }}
                       <input type="text" name="billingZip" [(ngModel)]="billingZip" required />
                     </label>
                     <label class="b2b-field--wide">
-                      Ort *
+                      {{ tr('Ort *', 'Città *') }}
                       <input type="text" name="billingCity" [(ngModel)]="billingCity" required />
                     </label>
                   </div>
@@ -445,15 +440,14 @@
           @if (formStep === 2) {
             <div class="b2b-fields">
               <label class="b2b-field--wide">
-                E-Mail-Adresse (persönlich) *
+                {{ tr('E-Mail-Adresse (persönlich) *', 'Indirizzo e-mail personale *') }}
                 <input id="b2b-email" type="email" name="email" autocomplete="username" [(ngModel)]="email" required />
                 <span class="b2b-hint">
-                  Damit meldest Du Dich später im <strong>Kundenbereich</strong> an. Wir nutzen sie auch für Angebote und
-                  <strong>persönliche Nachrichten</strong>, wie z. B. die Zustellung neuer Preislisten.
+                  {{ tr('Damit meldest Du Dich später im', 'Ti servirà per accedere all’') }} <strong>{{ tr('Kundenbereich', 'area clienti') }}</strong>. {{ tr('Wir nutzen sie auch für Angebote und', 'La useremo anche per offerte e') }} <strong>{{ tr('persönliche Nachrichten', 'comunicazioni personali') }}</strong>, {{ tr('wie z. B. die Zustellung neuer Preislisten.', 'ad esempio per inviarti nuovi listini prezzi.') }}
                 </span>
               </label>
               <label>
-                Passwort wählen *
+                {{ tr('Passwort wählen *', 'Scegli una password *') }}
                 <input
                   id="b2b-password"
                   [type]="showPassword ? 'text' : 'password'"
@@ -464,11 +458,11 @@
                   required
                 />
                 <span class="b2b-hint" [class.b2b-hint--error]="password && !passwordValid">
-                  Mindestens {{ minPasswordLength }} Zeichen.
+                  {{ tr('Mindestens', 'Almeno') }} {{ minPasswordLength }} {{ tr('Zeichen.', 'caratteri.') }}
                 </span>
               </label>
               <label>
-                Passwort wiederholen *
+                {{ tr('Passwort wiederholen *', 'Ripeti la password *') }}
                 <input
                   id="b2b-password-repeat"
                   [type]="showPassword ? 'text' : 'password'"
@@ -478,48 +472,48 @@
                   required
                 />
                 @if (passwordRepeat && !passwordsMatch) {
-                  <span class="b2b-hint b2b-hint--error">Die Passwörter stimmen nicht überein.</span>
+                  <span class="b2b-hint b2b-hint--error">{{ tr('Die Passwörter stimmen nicht überein.', 'Le password non coincidono.') }}</span>
                 }
               </label>
               <label class="b2b-consent b2b-field--wide">
                 <input type="checkbox" name="showPassword" [(ngModel)]="showPassword" />
-                <span>Passwörter anzeigen</span>
+                <span>{{ tr('Passwörter anzeigen', 'Mostra password') }}</span>
               </label>
               <label class="b2b-field--wide">
-                E-Mail-Adresse Rechnungsstellung *
+                {{ tr('E-Mail-Adresse Rechnungsstellung *', 'E-mail per la fatturazione *') }}
                 <input id="b2b-billing-email" type="email" name="billingEmail" [(ngModel)]="billingEmail" required />
                 <span class="b2b-hint">
-                  Teile uns hier die E-Mail-Adresse mit, an die wir <strong>Deine Rechnung</strong> senden dürfen.
+                  {{ tr('Teile uns hier die E-Mail-Adresse mit, an die wir', 'Indica l’indirizzo e-mail a cui possiamo inviare') }} <strong>{{ tr('Deine Rechnung', 'le tue fatture') }}</strong>.
                 </span>
               </label>
               <label>
-                Telefonnummer (primäre Nummer) *
+                {{ tr('Telefonnummer (primäre Nummer) *', 'Numero di telefono (principale) *') }}
                 <input id="b2b-phone" type="tel" name="phone" [(ngModel)]="phone" placeholder="+49" required />
               </label>
               <label>
-                Telefonnummer (optional)
+                {{ tr('Telefonnummer (optional)', 'Numero di telefono (facoltativo)') }}
                 <input id="b2b-phone-alt" type="tel" name="phoneAlt" [(ngModel)]="phoneAlt" placeholder="+49" />
               </label>
               <fieldset class="b2b-checks">
-                <legend>Wie sollen wir Dich am besten kontaktieren? * <span>Mehrfachauswahl möglich</span></legend>
+                <legend>{{ tr('Wie sollen wir Dich am besten kontaktieren? *', 'Come preferisci essere contattato? *') }} <span>{{ tr('Mehrfachauswahl möglich', 'Puoi selezionare più opzioni') }}</span></legend>
                 <label class="b2b-consent">
                   <input type="checkbox" name="contactEmail" [(ngModel)]="contactEmail" />
                   <span>E-Mail</span>
                 </label>
                 <label class="b2b-consent">
                   <input type="checkbox" name="contactLandline" [(ngModel)]="contactLandline" />
-                  <span>Festnetznummer (bitte als primäre Telefonnummer angeben)</span>
+                  <span>{{ tr('Festnetznummer (bitte als primäre Telefonnummer angeben)', 'Telefono fisso (indicalo come numero principale)') }}</span>
                 </label>
                 <label class="b2b-consent">
                   <input type="checkbox" name="contactMobile" [(ngModel)]="contactMobile" />
-                  <span>Handy (bitte als primäre Telefonnummer angeben)</span>
+                  <span>{{ tr('Handy (bitte als primäre Telefonnummer angeben)', 'Cellulare (indicalo come numero principale)') }}</span>
                 </label>
                 <label class="b2b-consent">
                   <input type="checkbox" name="contactWhatsapp" [(ngModel)]="contactWhatsapp" />
-                  <span>WhatsApp (bitte als primäre Telefonnummer angeben)</span>
+                  <span>{{ tr('WhatsApp (bitte als primäre Telefonnummer angeben)', 'WhatsApp (indicalo come numero principale)') }}</span>
                 </label>
                 <span class="b2b-hint">
-                  Wie bist Du am besten erreichbar, ohne dass wir Deinen Betriebsablauf stören? Lass es uns bitte wissen.
+                  {{ tr('Wie bist Du am besten erreichbar, ohne dass wir Deinen Betriebsablauf stören? Lass es uns bitte wissen.', 'Qual è il modo migliore per contattarti senza interferire con il lavoro? Facci sapere.') }}
                 </span>
               </fieldset>
             </div>
@@ -528,33 +522,33 @@
           @if (formStep === 3) {
             <div class="b2b-fields">
               <label>
-                USt-IdNr. *
+                {{ tr('USt-IdNr. *', 'Partita IVA *') }}
                 <input id="b2b-vat" type="text" name="vatId" [(ngModel)]="vatId" placeholder="z. B. DE123123123" required />
-                <span class="b2b-hint">Wenn Du keine USt-IdNr. hast, gib bitte Deine Steuernummer an.</span>
+                <span class="b2b-hint">{{ tr('Wenn Du keine USt-IdNr. hast, gib bitte Deine Steuernummer an.', 'Se non hai una partita IVA, indica il tuo codice fiscale.') }}</span>
               </label>
               <label>
-                Belieferung gewünscht ab (optional)
+                {{ tr('Belieferung gewünscht ab (optional)', 'Consegna desiderata a partire da (facoltativo)') }}
                 <app-wine-select [options]="deliveryStarts" [(value)]="deliveryStart" />
               </label>
               <label class="b2b-field--wide">
-                Produkte, die mich interessieren
+                {{ tr('Produkte, die mich interessieren', 'Prodotti di mio interesse') }}
                 <textarea
                   id="b2b-products"
                   name="productInterest"
                   rows="3"
                   [(ngModel)]="productInterest"
-                  placeholder="Wähle Produkte auf der Sortimentsseite oder trage hier Deine Wunschprodukte ein."
+                  [placeholder]="tr('Wähle Produkte auf der Sortimentsseite oder trage hier Deine Wunschprodukte ein.', 'Seleziona i prodotti nella pagina del catalogo o inserisci qui quelli che ti interessano.')"
                 ></textarea>
                 @if (selectedProducts().length) {
-                  <span class="b2b-hint">{{ selectedProducts().length }} Produkt(e) aus dem Portfolio übernommen.</span>
+                  <span class="b2b-hint">{{ selectedProducts().length }} {{ tr('Produkt(e) aus dem Portfolio übernommen.', 'prodotto/i aggiunto/i dal portfolio.') }}</span>
                 }
               </label>
             </div>
             <label class="b2b-consent">
               <input type="checkbox" name="consent" [(ngModel)]="consent" required />
               <span>
-                Ich stimme zu, dass meine Daten zum Zweck der Kontoerstellung und -verwaltung verarbeitet werden.
-                Es gilt die <a routerLink="/datenschutz" target="_blank">Datenschutzerklärung</a>. *
+                {{ tr('Ich stimme zu, dass meine Daten zum Zweck der Kontoerstellung und -verwaltung verarbeitet werden. Es gilt die', 'Acconsento al trattamento dei miei dati per la creazione e la gestione dell’account. Si applica l’') }}
+                <a [routerLink]="locale.path('/datenschutz')" target="_blank">{{ tr('Datenschutzerklärung', 'informativa sulla privacy') }}</a>. *
               </span>
             </label>
             @if (submitError) {
@@ -564,18 +558,18 @@
 
           <div class="b2b-step-nav">
             @if (formStep > 0) {
-              <button type="button" class="btn btn-ghost-light" (click)="prevStep()">Zurück</button>
+              <button type="button" class="btn btn-ghost-light" (click)="prevStep()">{{ tr('Zurück', 'Indietro') }}</button>
             }
             @if (formStep < formSteps.length - 1) {
-              <button type="button" class="btn btn-light" (click)="nextStep()" [disabled]="!isStepValid()">Weiter</button>
+              <button type="button" class="btn btn-light" (click)="nextStep()" [disabled]="!isStepValid()">{{ tr('Weiter', 'Avanti') }}</button>
             } @else {
               <button type="submit" class="btn btn-light" [disabled]="!formReady || submitting">
-                {{ submitting ? 'Wird gesendet …' : 'Kundenkonto eröffnen' }}
+                {{ submitting ? tr('Wird gesendet …', 'Invio in corso…') : tr('Kundenkonto eröffnen', 'Crea account cliente') }}
               </button>
             }
           </div>
         </form>
-        <p class="b2b-note">Unverbindlich · Freischaltung meist innerhalb von 24 Std.</p>
+        <p class="b2b-note">{{ tr('Unverbindlich · Freischaltung meist innerhalb von 24 Std.', 'Senza impegno · Attivazione solitamente entro 24 ore.') }}</p>
       }
     </div>
   </div>
@@ -585,8 +579,8 @@
 <section class="story" id="ueber-uns">
   <div class="container" id="geschaeftsfuehrer">
     <header class="section-head" appScrollReveal>
-      <p class="eyebrow">Unsere Geschichte</p>
-      <h2 class="display">Geschichte, <em>die schmeckt.</em></h2>
+      <p class="eyebrow">{{ locale.isItalian() ? 'La nostra storia' : 'Unsere Geschichte' }}</p>
+      <h2 class="display">{{ locale.isItalian() ? 'Una storia' : 'Geschichte,' }} <em>{{ locale.isItalian() ? 'tutta da gustare.' : 'die schmeckt.' }}</em></h2>
     </header>
 
     <ol class="timeline">
@@ -616,16 +610,16 @@
       <div class="story-video" appScrollReveal appReveal="scale">
         <app-youtube-embed
           [src]="contact.youtubeVideo"
-          title="Sicitalia Imagevideo – So schmeckt der Süden"
+          [title]="locale.isItalian() ? 'Video Sicitalia – I sapori del Sud' : 'Sicitalia Imagevideo – So schmeckt der Süden'"
         />
       </div>
 
       <figure class="story-quote" appScrollReveal appReveal="right">
         <img [src]="images.portrait" [alt]="contact.name" loading="lazy" />
-        <blockquote>{{ contact.quote }}</blockquote>
+        <blockquote>{{ locale.isItalian() ? '“Da italiano in Germania conosco la nostalgia per il vero Sud. Per questo abbiamo fondato Sicitalia: per offrire ai tuoi ospiti autentici momenti di piacere.”' : contact.quote }}</blockquote>
         <figcaption>
           <strong>{{ contact.name }}</strong>
-          <span>{{ contact.role }}</span>
+          <span>{{ locale.isItalian() ? 'Amministratore e fondatore' : contact.role }}</span>
         </figcaption>
       </figure>
     </div>
@@ -647,7 +641,7 @@
     </div>
     <div class="pizzella-copy">
       <p class="eyebrow eyebrow--gold">{{ pizzella.badge }}</p>
-      <h2 class="display display--light">Ein einzigartiges <em>Produkt.</em></h2>
+      <h2 class="display display--light">{{ locale.isItalian() ? 'Un prodotto' : 'Ein einzigartiges' }} <em>{{ locale.isItalian() ? 'unico.' : 'Produkt.' }}</em></h2>
       <p class="lead lead--light">{{ pizzella.description }}</p>
       <ul class="pizzella-benefits">
         @for (benefit of pizzella.benefits; track benefit) {
@@ -655,8 +649,8 @@
         }
       </ul>
       <div class="pizzella-actions">
-        <button type="button" class="btn btn-gold" (click)="openCatalog(pizzellaIndex)">Katalog ansehen</button>
-        <a href="/#b2b-katalog" class="btn btn-ghost-light" (click)="scrollTo($event, 'b2b-katalog')">Preise anfragen</a>
+        <button type="button" class="btn btn-gold" (click)="openCatalog(pizzellaIndex)">{{ locale.isItalian() ? 'Consulta il catalogo' : 'Katalog ansehen' }}</button>
+        <a [href]="locale.path('/')" class="btn btn-ghost-light" (click)="scrollTo($event, 'b2b-katalog')">{{ locale.isItalian() ? 'Richiedi i prezzi' : 'Preise anfragen' }}</a>
       </div>
     </div>
   </div>
@@ -674,22 +668,22 @@
   <div class="container">
     <header class="section-head section-head--split" appScrollReveal>
       <div>
-        <p class="eyebrow">Alles über Sicitalia</p>
-        <h2 class="display">Katalog-<em>Menü.</em></h2>
+        <p class="eyebrow">{{ locale.isItalian() ? 'Tutto su Sicitalia' : 'Alles über Sicitalia' }}</p>
+        <h2 class="display">{{ locale.isItalian() ? 'Menu' : 'Katalog-' }}<em>{{ locale.isItalian() ? 'cataloghi.' : 'Menü.' }}</em></h2>
       </div>
-      <p class="lead">Die Präsentation ist frei verfügbar. Durchblättern oder als PDF herunterladen – ohne Registrierung.</p>
+      <p class="lead">{{ locale.isItalian() ? 'La presentazione è disponibile gratuitamente. Sfogliala o scaricala in PDF, senza registrazione.' : 'Die Präsentation ist frei verfügbar. Durchblättern oder als PDF herunterladen – ohne Registrierung.' }}</p>
     </header>
 
     <ul class="download-grid">
       @for (item of downloads; track item.file; let i = $index) {
         <li class="download-card" appScrollReveal appReveal="up" [appScrollRevealDelay]="i * 80">
-          <button type="button" class="download-cover" (click)="openCatalog(i)" [attr.aria-label]="item.title + ' lesen'">
+          <button type="button" class="download-cover" (click)="openCatalog(i)" [attr.aria-label]="item.title + (locale.isItalian() ? ' leggere' : ' lesen')">
             <img [src]="item.image" alt="" loading="lazy" />
-            <span class="download-read">Lesen</span>
+            <span class="download-read">{{ locale.isItalian() ? 'Leggi' : 'Lesen' }}</span>
           </button>
           <div class="download-meta">
             <span>{{ item.title }}</span>
-            <a [href]="'/downloads/' + item.file" download [attr.aria-label]="item.title + ' als PDF herunterladen'">
+            <a [href]="'/downloads/' + item.file" download [attr.aria-label]="item.title + (locale.isItalian() ? ' scarica come PDF' : ' als PDF herunterladen')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16" /></svg>
             </a>
           </div>
@@ -705,19 +699,18 @@
   <div class="container">
     <header class="section-head section-head--split" appScrollReveal>
       <div>
-        <p class="eyebrow eyebrow--light">Vorgeschmack</p>
-        <h2 class="display display--light">Ein Vorgeschmack unserer <em>servierfertigen Feinkost.</em></h2>
+        <p class="eyebrow eyebrow--light">{{ locale.isItalian() ? 'Un assaggio' : 'Vorgeschmack' }}</p>
+        <h2 class="display display--light">{{ locale.isItalian() ? 'Un assaggio della nostra' : 'Ein Vorgeschmack unserer' }} <em>{{ locale.isItalian() ? 'gastronomia pronta da servire.' : 'servierfertigen Feinkost.' }}</em></h2>
       </div>
       <p class="lead lead--light">
-        Das ist nur ein Ausschnitt. Dahinter liegen hunderte weitere Produkte. Den gesamten Katalog
-        mit Preisen gibt es, wenn du Kunde wirst.
+        {{ locale.isItalian() ? 'Questa è solo una selezione: il catalogo comprende centinaia di altri prodotti. Diventa cliente per ricevere il catalogo completo con listino prezzi.' : 'Das ist nur ein Ausschnitt. Dahinter liegen hunderte weitere Produkte. Den gesamten Katalog mit Preisen gibt es, wenn du Kunde wirst.' }}
       </p>
     </header>
 
     <ul class="preview-scroller">
       @for (product of previewProducts; track product.id) {
         <li>
-          <a class="preview-card" routerLink="/produktportfolio">
+          <a class="preview-card" [routerLink]="locale.path('/produktportfolio')">
             @if (product.image) {
               <img [src]="product.image" [alt]="product.name" loading="lazy" />
             }
@@ -727,6 +720,6 @@
       }
     </ul>
 
-    <a routerLink="/produktportfolio" class="btn btn-primary btn-lg preview-more">Zum Portfolio</a>
+    <a [routerLink]="locale.path('/produktportfolio')" class="btn btn-primary btn-lg preview-more">{{ locale.isItalian() ? 'Vai al portfolio' : 'Zum Portfolio' }}</a>
   </div>
 </section>

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DownloadItem } from '../../data/site-content';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-catalog-reader',
@@ -24,6 +25,7 @@ export class CatalogReader {
 
   private readonly sanitizer = inject(DomSanitizer);
   private readonly platformId = inject(PLATFORM_ID);
+  readonly locale = inject(LocaleService);
 
   readonly activeCatalog = computed(() => {
     const index = this.activeIndex();

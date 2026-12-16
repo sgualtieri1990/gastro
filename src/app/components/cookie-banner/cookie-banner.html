@@ -1,10 +1,9 @@
 @if (consent.panelOpen()) {
   <section class="cb" role="dialog" aria-labelledby="cb-title" aria-describedby="cb-text">
-    <h2 id="cb-title" class="cb-title">Datenschutz-Einstellungen</h2>
+    <h2 id="cb-title" class="cb-title">{{ locale.isItalian() ? 'Impostazioni sulla privacy' : 'Datenschutz-Einstellungen' }}</h2>
     <p id="cb-text" class="cb-text">
-      Diese Website nutzt nur technisch notwendige Speicherungen. Externe Inhalte wie YouTube-Videos
-      werden erst nach Ihrer Zustimmung geladen. Mehr dazu in unserer
-      <a routerLink="/datenschutz">Datenschutzerklärung</a>.
+      {{ locale.isItalian() ? 'Questo sito utilizza solo memorizzazioni tecnicamente necessarie. I contenuti esterni, come i video YouTube, vengono caricati solo dopo il tuo consenso. Maggiori informazioni nell’' : 'Diese Website nutzt nur technisch notwendige Speicherungen. Externe Inhalte wie YouTube-Videos werden erst nach Ihrer Zustimmung geladen. Mehr dazu in unserer ' }}
+      <a [routerLink]="locale.path('/datenschutz')">{{ locale.isItalian() ? 'informativa sulla privacy' : 'Datenschutzerklärung' }}</a>.
     </p>
 
     @if (details()) {
@@ -13,8 +12,8 @@
           <label>
             <input type="checkbox" checked disabled />
             <span>
-              <strong>Notwendig</strong>
-              Speichert Ihre Auswahl hier sowie Ihre Produktmerkliste in dieser Sitzung. Immer aktiv.
+              <strong>{{ locale.isItalian() ? 'Necessari' : 'Notwendig' }}</strong>
+              {{ locale.isItalian() ? 'Memorizzano la selezione e la lista dei prodotti durante questa sessione. Sempre attivi.' : 'Speichert Ihre Auswahl hier sowie Ihre Produktmerkliste in dieser Sitzung. Immer aktiv.' }}
             </span>
           </label>
         </li>
@@ -22,9 +21,8 @@
           <label>
             <input type="checkbox" [checked]="mediaChoice()" (change)="toggleMedia($event)" />
             <span>
-              <strong>Externe Medien (YouTube)</strong>
-              Lädt eingebettete Videos von YouTube. Dabei werden Daten wie Ihre IP-Adresse an YouTube
-              übertragen.
+              <strong>{{ locale.isItalian() ? 'Contenuti esterni (YouTube)' : 'Externe Medien (YouTube)' }}</strong>
+              {{ locale.isItalian() ? 'Carica i video incorporati di YouTube. In questo caso, dati come il tuo indirizzo IP vengono trasmessi a YouTube.' : 'Lädt eingebettete Videos von YouTube. Dabei werden Daten wie Ihre IP-Adresse an YouTube übertragen.' }}
             </span>
           </label>
         </li>
@@ -32,13 +30,13 @@
     }
 
     <div class="cb-actions">
-      <button type="button" class="cb-btn" (click)="consent.rejectOptional()">Nur notwendige</button>
+      <button type="button" class="cb-btn" (click)="consent.rejectOptional()">{{ locale.isItalian() ? 'Solo necessari' : 'Nur notwendige' }}</button>
       @if (details()) {
-        <button type="button" class="cb-btn" (click)="saveSelection()">Auswahl speichern</button>
+        <button type="button" class="cb-btn" (click)="saveSelection()">{{ locale.isItalian() ? 'Salva selezione' : 'Auswahl speichern' }}</button>
       } @else {
-        <button type="button" class="cb-btn" (click)="details.set(true)">Einstellungen</button>
+        <button type="button" class="cb-btn" (click)="details.set(true)">{{ locale.isItalian() ? 'Impostazioni' : 'Einstellungen' }}</button>
       }
-      <button type="button" class="cb-btn" (click)="consent.acceptAll()">Alle akzeptieren</button>
+      <button type="button" class="cb-btn" (click)="consent.acceptAll()">{{ locale.isItalian() ? 'Accetta tutti' : 'Alle akzeptieren' }}</button>
     </div>
   </section>
 }

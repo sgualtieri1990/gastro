@@ -70,10 +70,14 @@
 
 .nav {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   height: 100%;
   gap: 24px;
+}
+
+.header .container.nav {
+  max-width: 1600px;
 }
 
 .nav-logo {
@@ -84,6 +88,7 @@
 }
 
 .nav-left {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -96,12 +101,15 @@
   align-items: center;
   gap: 8px;
   justify-content: flex-end;
+  justify-self: end;
+  flex-shrink: 0;
 }
 
 .nav-right {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .nav-social {
@@ -109,6 +117,72 @@
   align-items: center;
   gap: 6px;
   margin-left: 6px;
+  flex-shrink: 0;
+}
+
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.header.scrolled .language-switch,
+.header:not(.header--hero) .language-switch {
+  border-color: var(--glass-border);
+  background: var(--glass-surface);
+}
+
+.language-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.header.scrolled .language-switch button,
+.header:not(.header--hero) .language-switch button {
+  color: var(--color-brand-dark);
+}
+
+.language-switch button.active {
+  background: var(--color-brand-red);
+  color: #fff;
+}
+
+.header.scrolled .language-switch button.active,
+.header:not(.header--hero) .language-switch button.active {
+  color: #fff;
+}
+
+.language-flag {
+  display: inline-block;
+  width: 15px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.language-flag--it {
+  background: linear-gradient(90deg, #009246 0 33.33%, #fff 33.33% 66.66%, #ce2b37 66.66%);
+}
+
+.language-flag--de {
+  background: linear-gradient(180deg, #171717 0 33.33%, #d00 33.33% 66.66%, #ffce00 66.66%);
 }
 
 .account-menu {
@@ -412,7 +486,7 @@
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1600px) {
   .nav > .nav-right-group > .nav-social > .nav-social-link--whatsapp {
     display: none;
   }
@@ -484,6 +558,10 @@
 
   .nav-right-group {
     gap: 6px;
+  }
+
+  .language-switch button {
+    padding: 5px;
   }
 }
 

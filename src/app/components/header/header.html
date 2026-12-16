@@ -9,19 +9,19 @@
       <app-logo [variant]="heroMode ? 'gold' : 'default'" />
     </div>
 
-    <nav class="nav-left nav-desktop" aria-label="Navigation links">
+    <nav class="nav-left nav-desktop" [attr.aria-label]="locale.isItalian() ? 'Navigazione' : 'Navigationslinks'">
       @for (item of navLeft; track item.label) {
         @if (item.fragment || item.path === '/') {
           <a
             class="nav-link"
-            href="/"
+            [href]="localizedPath('/')"
             [class.active]="isActive(item)"
             (click)="onNavClick($event, item)"
           >
             {{ item.label }}
           </a>
         } @else {
-          <a class="nav-link" [routerLink]="item.path" [class.active]="isActive(item)">
+          <a class="nav-link" [routerLink]="localizedPath(item.path)" [class.active]="isActive(item)">
             {{ item.label }}
           </a>
         }
@@ -29,7 +29,7 @@
     </nav>
 
     <div class="nav-right-group">
-      <nav class="nav-right nav-desktop" aria-label="Navigation rechts">
+      <nav class="nav-right nav-desktop" [attr.aria-label]="locale.isItalian() ? 'Navigazione secondaria' : 'Navigation rechts'">
         @for (item of navRight; track item.label) {
           @if (item.external) {
             <a class="nav-link" [href]="item.path" target="_blank" rel="noopener noreferrer">
@@ -38,14 +38,14 @@
           } @else if (item.fragment || item.path === '/') {
             <a
               class="nav-link"
-              href="/"
+              [href]="localizedPath('/')"
               [class.active]="isActive(item)"
               (click)="onNavClick($event, item)"
             >
               {{ item.label }}
             </a>
           } @else {
-            <a class="nav-link" [routerLink]="item.path" [class.active]="isActive(item)">
+            <a class="nav-link" [routerLink]="localizedPath(item.path)" [class.active]="isActive(item)">
               {{ item.label }}
             </a>
           }
@@ -54,14 +54,14 @@
 
       <div class="nav-social">
         @if (loggedIn()) {
-          <a class="nav-status" routerLink="/kundenbereich" title="Zum Kundenbereich">
+          <a class="nav-status" [routerLink]="localizedPath('/kundenbereich')" [title]="locale.isItalian() ? 'Vai all’area clienti' : 'Zum Kundenbereich'">
             <span class="nav-status-dot" aria-hidden="true"></span>
-            Eingeloggt
+            {{ locale.isItalian() ? 'Connesso' : 'Eingeloggt' }}
           </a>
         }
         <div class="account-menu">
           @if (loggedIn()) {
-            <button type="button" class="nav-social-link" aria-label="Kundenmenü" title="Kundenmenü" aria-controls="account-menu" [attr.aria-expanded]="accountMenuOpen()" (click)="toggleAccountMenu()">
+            <button type="button" class="nav-social-link" [attr.aria-label]="locale.isItalian() ? 'Menu clienti' : 'Kundenmenü'" [title]="locale.isItalian() ? 'Menu clienti' : 'Kundenmenü'" aria-controls="account-menu" [attr.aria-expanded]="accountMenuOpen()" (click)="toggleAccountMenu()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
@@ -69,12 +69,14 @@
             </button>
             @if (accountMenuOpen()) {
               <div id="account-menu" class="account-menu-panel">
-                <a routerLink="/kundenbereich" (click)="closeAccountMenu()">Kundenbereich</a>
-                <button type="button" (click)="logout()">Ausloggen</button>
+                <a [routerLink]="localizedPath('/kundenbereich')" (click)="closeAccountMenu()">
+                  {{ locale.isItalian() ? 'Area clienti' : 'Kundenbereich' }}
+                </a>
+                <button type="button" (click)="logout()">{{ locale.isItalian() ? 'Esci' : 'Ausloggen' }}</button>
               </div>
             }
           } @else {
-            <a class="nav-social-link" routerLink="/kundenbereich" aria-label="Kundenbereich" title="Kundenbereich">
+            <a class="nav-social-link" [routerLink]="localizedPath('/kundenbereich')" [attr.aria-label]="locale.isItalian() ? 'Area clienti' : 'Kundenbereich'" [title]="locale.isItalian() ? 'Area clienti' : 'Kundenbereich'">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
@@ -98,12 +100,21 @@
         </button>
       </div>
 
+      <div class="language-switch" [attr.aria-label]="locale.isItalian() ? 'Seleziona la lingua' : 'Sprache wählen'">
+        <button type="button" [class.active]="locale.locale() === 'de'" [attr.aria-pressed]="locale.locale() === 'de'" aria-label="Deutsch" title="Deutsch" (click)="switchLanguage('de')">
+          <span>DE</span><span class="language-flag language-flag--de" aria-hidden="true"></span>
+        </button>
+        <button type="button" [class.active]="locale.locale() === 'it'" [attr.aria-pressed]="locale.locale() === 'it'" aria-label="Italiano" title="Italiano" (click)="switchLanguage('it')">
+          <span>IT</span><span class="language-flag language-flag--it" aria-hidden="true"></span>
+        </button>
+      </div>
+
       <button
         class="menu-toggle"
         type="button"
         [attr.aria-expanded]="menuOpen()"
-        [attr.aria-label]="menuOpen() ? 'Menü schließen' : 'Menü öffnen'"
-        [attr.title]="menuOpen() ? 'Menü schließen' : 'Menü öffnen'"
+        [attr.aria-label]="locale.isItalian() ? (menuOpen() ? 'Chiudi menu' : 'Apri menu') : (menuOpen() ? 'Menü schließen' : 'Menü öffnen')"
+        [attr.title]="locale.isItalian() ? (menuOpen() ? 'Chiudi menu' : 'Apri menu') : (menuOpen() ? 'Menü schließen' : 'Menü öffnen')"
         (click)="toggleMenu()"
       >
         <span class="menu-bar"></span>
@@ -113,19 +124,19 @@
     </div>
   </div>
 
-  <nav class="nav-mobile" [class.open]="menuOpen()" aria-label="Mobile Navigation">
+  <nav class="nav-mobile" [class.open]="menuOpen()" [attr.aria-label]="locale.isItalian() ? 'Navigazione mobile' : 'Mobile Navigation'">
     @for (item of navLeft; track item.label) {
       @if (item.fragment || item.path === '/') {
         <a
           class="nav-link"
-          href="/"
+          [href]="localizedPath('/')"
           [class.active]="isActive(item)"
           (click)="onNavClick($event, item)"
         >
           {{ item.label }}
         </a>
       } @else {
-        <a class="nav-link" [routerLink]="item.path" [class.active]="isActive(item)" (click)="closeMenu()">
+        <a class="nav-link" [routerLink]="localizedPath(item.path)" [class.active]="isActive(item)" (click)="closeMenu()">
           {{ item.label }}
         </a>
       }
@@ -144,19 +155,19 @@
       } @else if (item.fragment || item.path === '/') {
         <a
           class="nav-link"
-          href="/"
+          [href]="localizedPath('/')"
           [class.active]="isActive(item)"
           (click)="onNavClick($event, item)"
         >
           {{ item.label }}
         </a>
       } @else {
-        <a class="nav-link" [routerLink]="item.path" [class.active]="isActive(item)" (click)="closeMenu()">
+        <a class="nav-link" [routerLink]="localizedPath(item.path)" [class.active]="isActive(item)" (click)="closeMenu()">
           {{ item.label }}
         </a>
       }
     }
-    <a class="nav-link" routerLink="/kundenbereich" (click)="closeMenu()">{{ loggedIn() ? 'Kundenbereich · Eingeloggt' : 'Kundenbereich' }}</a>
+    <a class="nav-link" [routerLink]="localizedPath('/kundenbereich')" (click)="closeMenu()">{{ locale.isItalian() ? (loggedIn() ? 'Area clienti · Connesso' : 'Area clienti') : (loggedIn() ? 'Kundenbereich · Eingeloggt' : 'Kundenbereich') }}</a>
     <div class="nav-social nav-social--mobile">
       <a class="nav-social-link nav-social-link--instagram" [href]="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" (click)="closeMenu()">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

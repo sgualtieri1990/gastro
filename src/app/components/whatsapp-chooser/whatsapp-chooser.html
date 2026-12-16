@@ -9,15 +9,15 @@
     >
       <div class="wa-glow" aria-hidden="true"></div>
 
-      <button type="button" class="wa-close" aria-label="Schließen" (click)="chooser.close()">
+      <button type="button" class="wa-close" [attr.aria-label]="locale.isItalian() ? 'Chiudi' : 'Schließen'" (click)="chooser.close()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M6 6l12 12M18 6 6 18" />
         </svg>
       </button>
 
-      <p class="wa-eyebrow">Kontaktaufnahme</p>
-      <h2 id="wa-welcome-title">Herzlich <em>willkommen.</em></h2>
-      <p class="wa-lead">Schreib uns per WhatsApp oder ruf direkt an.</p>
+      <p class="wa-eyebrow">{{ locale.isItalian() ? 'Contatti' : 'Kontaktaufnahme' }}</p>
+      <h2 id="wa-welcome-title">{{ locale.isItalian() ? 'Benvenuto' : 'Herzlich' }} <em>{{ locale.isItalian() ? 'da Sicitalia.' : 'willkommen.' }}</em></h2>
+      <p class="wa-lead">{{ locale.isItalian() ? 'Scrivici su WhatsApp o chiamaci direttamente.' : 'Schreib uns per WhatsApp oder ruf direkt an.' }}</p>
 
       <div class="wa-choices">
         <button type="button" (click)="chooser.continueAs('b2b')">
@@ -25,8 +25,8 @@
             <img src="/images/logo-mark-dark.png" alt="" />
           </span>
           <span>
-            <strong>B2B Gewerbekunden</strong>
-            <small>Gastronomie &amp; Handel</small>
+            <strong>{{ locale.isItalian() ? 'Clienti B2B' : 'B2B Gewerbekunden' }}</strong>
+            <small>{{ locale.isItalian() ? 'Ristorazione e commercio' : 'Gastronomie &amp; Handel' }}</small>
           </span>
         </button>
         <button type="button" (click)="chooser.continueAs('b2c')">
@@ -34,8 +34,8 @@
             <img src="/images/logo-mark-dark.png" alt="" />
           </span>
           <span>
-            <strong>B2C Privatverbraucher</strong>
-            <small>Privater Genuss</small>
+            <strong>{{ locale.isItalian() ? 'Clienti privati' : 'B2C Privatverbraucher' }}</strong>
+            <small>{{ locale.isItalian() ? 'Piacere a casa' : 'Privater Genuss' }}</small>
           </span>
         </button>
         <a class="wa-call" [href]="phoneHref" (click)="chooser.close()">
@@ -45,7 +45,7 @@
             </svg>
           </span>
           <span>
-            <strong>Direkt anrufen</strong>
+            <strong>{{ locale.isItalian() ? 'Chiama direttamente' : 'Direkt anrufen' }}</strong>
             <small>{{ phone }}</small>
           </span>
         </a>

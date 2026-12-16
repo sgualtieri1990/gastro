@@ -1,6 +1,7 @@
 import { Component, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ConsentService } from '../../services/consent.service';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-cookie-banner',
@@ -10,6 +11,7 @@ import { ConsentService } from '../../services/consent.service';
 })
 export class CookieBanner {
   readonly consent = inject(ConsentService);
+  readonly locale = inject(LocaleService);
 
   /** Detailansicht mit den einzelnen Kategorien. */
   readonly details = signal(false);

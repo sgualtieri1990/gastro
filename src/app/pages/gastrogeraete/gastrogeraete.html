@@ -1,7 +1,7 @@
 <app-page-hero
-  title="Gastrogeräte"
+  [title]="locale.isItalian() ? 'Attrezzature per ristorazione' : 'Gastrogeräte'"
   eyebrow="Equipment"
-  subtitle="DAS PASSENDE SETUP FÜR DEIN GASTRO-KONZEPT"
+  [subtitle]="locale.isItalian() ? 'LA SOLUZIONE GIUSTA PER LA TUA ATTIVITÀ' : 'DAS PASSENDE SETUP FÜR DEIN GASTRO-KONZEPT'"
   [image]="'/images/gelateria-gelati.jpg'"
   bgPosition="center 30%"
 />
@@ -10,32 +10,30 @@
   <div class="container">
     <div class="glass-panel intro-block" appScrollReveal>
       <p>
-        Sicitalia unterstützt Sie nicht nur mit hochwertigen italienischen Produkten, sondern auch
-        mit dem passenden Equipment für Ihre Gastronomie. Von Eisvitrinen bis Backöfen – wir beraten
-        Sie persönlich und finden die optimale Lösung für Ihr Konzept.
+        {{ locale.isItalian() ? 'Sicitalia ti supporta non solo con prodotti italiani di alta qualità, ma anche con le attrezzature più adatte alla tua attività. Dalle vetrine per gelato ai forni: ti offriamo una consulenza personalizzata per trovare la soluzione ideale.' : 'Sicitalia unterstützt Sie nicht nur mit hochwertigen italienischen Produkten, sondern auch mit dem passenden Equipment für Ihre Gastronomie. Von Eisvitrinen bis Backöfen – wir beraten Sie persönlich und finden die optimale Lösung für Ihr Konzept.' }}
       </p>
     </div>
 
     <div class="equipment-grid">
       <article class="equipment-card glass-card" appScrollReveal [appScrollRevealDelay]="0">
         <img [src]="images.arancino" alt="Professionelle Küchentechnik" loading="lazy" />
-        <h3>Professionelle Küchentechnik</h3>
-        <p>Backöfen, Teigmaschinen und Zubereitungsgeräte für Pasticceria und Bäckerei.</p>
+        <h3>{{ locale.isItalian() ? 'Attrezzature professionali per cucina' : 'Professionelle Küchentechnik' }}</h3>
+        <p>{{ locale.isItalian() ? 'Forni, impastatrici e attrezzature per pasticcerie e panifici.' : 'Backöfen, Teigmaschinen und Zubereitungsgeräte für Pasticceria und Bäckerei.' }}</p>
       </article>
       <article class="equipment-card glass-card" appScrollReveal [appScrollRevealDelay]="80">
         <img src="/images/gelateria-gelati.jpg" alt="Eisvitrinen" loading="lazy" />
-        <h3>Eisvitrinen &amp; Kühltechnik</h3>
-        <p>Präsentationsvitrinen und Kühlsysteme für Gelateria und Desserttheken.</p>
+        <h3>{{ locale.isItalian() ? 'Vetrine per gelato e refrigerazione' : 'Eisvitrinen &amp; Kühltechnik' }}</h3>
+        <p>{{ locale.isItalian() ? 'Vetrine espositive e sistemi di refrigerazione per gelaterie e banchi dessert.' : 'Präsentationsvitrinen und Kühlsysteme für Gelateria und Desserttheken.' }}</p>
       </article>
       <article class="equipment-card glass-card" appScrollReveal [appScrollRevealDelay]="160">
         <img src="/images/produkt-streetfood.jpg" alt="Streetfood Equipment" loading="lazy" />
-        <h3>Streetfood &amp; Mobile Lösungen</h3>
-        <p>Equipment für Foodtrucks, Pop-ups und mobile Gastronomie-Konzepte.</p>
+        <h3>{{ locale.isItalian() ? 'Street food e soluzioni mobili' : 'Streetfood &amp; Mobile Lösungen' }}</h3>
+        <p>{{ locale.isItalian() ? 'Attrezzature per food truck, pop-up e concept di ristorazione mobile.' : 'Equipment für Foodtrucks, Pop-ups und mobile Gastronomie-Konzepte.' }}</p>
       </article>
     </div>
 
     <div class="cta-center" appScrollReveal>
-      <a routerLink="/termin" class="btn btn-primary">Beratungstermin buchen</a>
+      <a [routerLink]="locale.path('/termin')" class="btn btn-primary">{{ locale.isItalian() ? 'Prenota una consulenza' : 'Beratungstermin buchen' }}</a>
     </div>
   </div>
 </section>

@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductInterestService } from '../../services/product-interest.service';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-product-interest-bar',
@@ -10,4 +11,5 @@ import { ProductInterestService } from '../../services/product-interest.service'
 })
 export class ProductInterestBar {
   readonly interest = inject(ProductInterestService);
+  readonly locale = inject(LocaleService);
 }

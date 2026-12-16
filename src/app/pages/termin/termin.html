@@ -1,7 +1,7 @@
 <app-page-hero
-  title="Video-Call buchen"
-  eyebrow="Beratung"
-  subtitle="DIGITAL, PRAKTISCH & ZEITNAH – PER MICROSOFT TEAMS"
+  [title]="locale.isItalian() ? 'Prenota una videochiamata' : 'Video-Call buchen'"
+  [eyebrow]="locale.isItalian() ? 'Consulenza' : 'Beratung'"
+  [subtitle]="locale.isItalian() ? 'DIGITALE, PRATICA E TEMPESTIVA – SU MICROSOFT TEAMS' : 'DIGITAL, PRAKTISCH &amp; ZEITNAH – PER MICROSOFT TEAMS'"
   [image]="images.portrait"
   bgPosition="center 10%"
 />

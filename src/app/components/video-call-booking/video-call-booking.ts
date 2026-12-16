@@ -4,6 +4,7 @@ import { AppointmentPicker } from '../appointment-picker/appointment-picker';
 import { CONTACT } from '../../data/site-content';
 import { ProductInterestService } from '../../services/product-interest.service';
 import { WhatsappChooserService } from '../../services/whatsapp-chooser.service';
+import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-video-call-booking',
@@ -14,6 +15,7 @@ import { WhatsappChooserService } from '../../services/whatsapp-chooser.service'
 export class VideoCallBooking implements OnInit {
   private readonly interest = inject(ProductInterestService);
   private readonly whatsapp = inject(WhatsappChooserService);
+  readonly locale = inject(LocaleService);
 
   readonly contact = CONTACT;
   readonly selectedProducts = this.interest.selectedProducts;
@@ -45,12 +47,14 @@ export class VideoCallBooking implements OnInit {
       return;
     }
 
-    this.submittedSummary = `${this.selectedDate.toLocaleDateString('de-DE', {
+    const dateLocale = this.locale.isItalian() ? 'it-IT' : 'de-DE';
+    const suffix = this.locale.isItalian() ? '' : ' Uhr';
+    this.submittedSummary = `${this.selectedDate.toLocaleDateString(dateLocale, {
       weekday: 'long',
       day: '2-digit',
       month: 'long',
       year: 'numeric',
-    })} · ${this.selectedTime} Uhr`;
+    })} · ${this.selectedTime}${suffix}`;
     this.submitted = true;
     this.interest.clear();
   }

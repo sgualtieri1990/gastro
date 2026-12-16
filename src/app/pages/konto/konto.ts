@@ -4,14 +4,9 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PageHero } from '../../components/page-hero/page-hero';
 import { IMAGES } from '../../data/site-content';
 import { AuthFailure, AuthService, DEMO_EMAIL, authErrorMessage } from '../../services/auth.service';
+import { LocaleService } from '../../services/locale.service';
 
 type Mode = 'login' | 'forgot' | 'reset';
-
-const TITLES: Record<Mode, string> = {
-  login: 'Kundenbereich',
-  forgot: 'Passwort vergessen',
-  reset: 'Neues Passwort',
-};
 
 @Component({
   selector: 'app-konto',
@@ -23,12 +18,18 @@ export class Konto implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  readonly locale = inject(LocaleService);
 
   readonly images = IMAGES;
   readonly demo = this.auth.demo;
   readonly demoEmail = DEMO_EMAIL;
   readonly mode = this.route.snapshot.data['mode'] as Mode;
-  readonly title = TITLES[this.mode];
+  get title(): string {
+    const titles: Record<Mode, string> = this.locale.isItalian()
+      ? { login: 'Area clienti', forgot: 'Password dimenticata', reset: 'Nuova password' }
+      : { login: 'Kundenbereich', forgot: 'Passwort vergessen', reset: 'Neues Passwort' };
+    return titles[this.mode];
+  }
   readonly token = this.route.snapshot.queryParamMap.get('token') ?? '';
 
   readonly busy = signal(false);
@@ -51,7 +52,7 @@ export class Konto implements OnInit {
       }
       await this.auth.ensureLoaded();
       if (this.auth.loggedIn()) {
-        await this.router.navigateByUrl('/kundenbereich');
+        await this.router.navigateByUrl(this.locale.path('/kundenbereich'));
       }
     }
   }
@@ -80,7 +81,7 @@ export class Konto implements OnInit {
     try {
       if (this.mode === 'login') {
         await this.auth.login(this.email.trim(), this.password);
-        await this.router.navigateByUrl('/kundenbereich');
+        await this.router.navigateByUrl(this.locale.path('/kundenbereich'));
       } else if (this.mode === 'forgot') {
         await this.auth.forgotPassword(this.email.trim());
         this.done.set(true);
@@ -91,7 +92,9 @@ export class Konto implements OnInit {
       this.password = '';
       this.passwordRepeat = '';
     } catch (error) {
-      this.error.set(authErrorMessage(error instanceof AuthFailure ? error.code : 'server_error'));
+      this.error.set(
+        authErrorMessage(error instanceof AuthFailure ? error.code : 'server_error', this.locale.locale()),
+      );
     } finally {
       this.busy.set(false);
     }

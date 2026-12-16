@@ -5,7 +5,7 @@
     <div class="reader-shell">
       <header class="reader-topbar">
         <div class="reader-titles">
-          <p class="reader-kicker">Katalog lesen</p>
+          <p class="reader-kicker">{{ locale.isItalian() ? 'Sfoglia il catalogo' : 'Katalog lesen' }}</p>
           <h2 class="reader-title">{{ catalog.title }}</h2>
         </div>
 
@@ -40,7 +40,7 @@
 
       <div class="reader-body">
         <nav class="reader-menu" aria-label="Alle Kataloge">
-          <p class="reader-menu-label">Kataloge</p>
+          <p class="reader-menu-label">{{ locale.isItalian() ? 'Cataloghi' : 'Kataloge' }}</p>
           @for (item of catalogs(); track item.file; let i = $index) {
             <button
               type="button"

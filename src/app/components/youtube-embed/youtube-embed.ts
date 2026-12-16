@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ConsentService } from '../../services/consent.service';
+import { LocaleService } from '../../services/locale.service';
 
 /** Bindet ein YouTube-Video erst nach Einwilligung ein; bis dahin steht ein Platzhalter da. */
 @Component({
@@ -22,12 +23,12 @@ import { ConsentService } from '../../services/consent.service';
           <img class="gate-poster" [src]="poster()" alt="" />
         }
         <div class="gate-inner">
-          <strong>Video von YouTube</strong>
+          <strong>{{ locale.isItalian() ? 'Video da YouTube' : 'Video von YouTube' }}</strong>
           <p>
-            Mit dem Laden des Videos werden Daten, z. B. Ihre IP-Adresse, an YouTube übertragen.
-            Mehr dazu in der <a routerLink="/datenschutz">Datenschutzerklärung</a>.
+            {{ locale.isItalian() ? 'Caricando il video, alcuni dati, come il tuo indirizzo IP, vengono trasmessi a YouTube. Maggiori informazioni nell’' : 'Mit dem Laden des Videos werden Daten, z. B. Ihre IP-Adresse, an YouTube übertragen. Mehr dazu in der ' }}
+            <a [routerLink]="locale.path('/datenschutz')">{{ locale.isItalian() ? 'informativa sulla privacy' : 'Datenschutzerklärung' }}</a>.
           </p>
-          <button type="button" class="gate-btn" (click)="consent.allowMedia()">Video laden</button>
+          <button type="button" class="gate-btn" (click)="consent.allowMedia()">{{ locale.isItalian() ? 'Carica video' : 'Video laden' }}</button>
         </div>
       </div>
     }
@@ -111,6 +112,7 @@ import { ConsentService } from '../../services/consent.service';
 })
 export class YoutubeEmbed {
   readonly consent = inject(ConsentService);
+  readonly locale = inject(LocaleService);
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly src = input.required<string>();
