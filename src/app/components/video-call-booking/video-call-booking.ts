@@ -37,11 +37,11 @@ export class VideoCallBooking implements OnInit {
   }
 
   get canSubmit(): boolean {
-    return Boolean(this.name && this.email && this.selectedDate && this.selectedTime);
+    return Boolean(this.name && this.company && this.email && this.selectedDate && this.selectedTime);
   }
 
   onSubmit(): void {
-    if (!this.name || !this.email || !this.selectedDate || !this.selectedTime) {
+    if (!this.name || !this.company || !this.email || !this.selectedDate || !this.selectedTime) {
       return;
     }
 

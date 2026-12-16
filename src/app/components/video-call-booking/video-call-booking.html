@@ -23,8 +23,8 @@
             <input id="vc-name" type="text" [(ngModel)]="name" name="name" required />
           </div>
           <div class="form-group">
-            <label for="vc-company">Betrieb</label>
-            <input id="vc-company" type="text" [(ngModel)]="company" name="company" />
+            <label for="vc-company">Unternehmensname *</label>
+            <input id="vc-company" type="text" [(ngModel)]="company" name="company" required />
           </div>
         </div>
         <div class="form-row">
@@ -38,14 +38,18 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="vc-message">Worum geht's?</label>
+          <label for="vc-message">WAS GENAU IST DEIN ANLIEGEN?</label>
           <textarea
             id="vc-message"
             [(ngModel)]="message"
             name="message"
             rows="3"
-            placeholder="Optional: Betrieb, Konzept oder gewünschte Produkte"
+            placeholder="Deine Nachricht (optional)"
           ></textarea>
+          <p class="form-hint">
+            *Teile uns gerne hier vorher mit, was dein Anliegen ist. Möchtest du über unser Sortiment
+            sprechen oder ein bestimmtes Produkt testen?
+          </p>
           @if (selectedProducts().length) {
             <p class="form-hint">{{ selectedProducts().length }} Produkt(e) aus dem Portfolio übernommen.</p>
           }
