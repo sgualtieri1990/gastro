@@ -17,8 +17,14 @@ return [
     // Öffentliche Adresse der Seite (ohne Schrägstrich am Ende) – wird in Mail-Links verwendet.
     'base_url' => 'https://www.sicitalia.eu',
 
-    // Empfänger der Registrierungsanfragen (Freischaltung) und Absender der Systemmails.
-    'admin_email' => 'info@sicitalia.eu',
+    // Empfänger der Kundenregistrierungen.
+    'registration_emails' => [
+        'sales@sicitalia.eu',
+        'marketing@sicitalia.eu',
+        'email@stefano-gualtieri.info',
+    ],
+
+    // Absender der Systemmails.
     'mail_from' => 'noreply@sicitalia.eu',
 
     // Nur für die Entwicklung: Mails in diese Datei schreiben statt zu versenden.

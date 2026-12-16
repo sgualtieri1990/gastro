@@ -122,7 +122,15 @@ foreach ($profile as $key => $value) {
 $lines[] = "\nKonto freischalten (Bestätigungsseite):\n" . base_url() . '/api/approve.php?token=' . $token;
 $lines[] = "\nSolange das Konto nicht freigeschaltet ist, kann sich die Person nicht anmelden.";
 
-send_mail((string) cfg('admin_email'), 'Neue Kundenregistrierung: ' . $company, implode("\n", $lines));
+$registrationRecipients = cfg('registration_emails', [
+    'sales@sicitalia.eu',
+    'marketing@sicitalia.eu',
+    'email@stefano-gualtieri.info',
+]);
+$registrationMessage = implode("\n", $lines);
+foreach ((array) $registrationRecipients as $recipient) {
+    send_mail((string) $recipient, 'Neue Kundenregistrierung: ' . $company, $registrationMessage);
+}
 
 send_mail(
     $email,
