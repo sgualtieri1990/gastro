@@ -38,9 +38,11 @@
         <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
       </p>
       <p class="footer-address">
-        {{ contact.name }}<br />
-        {{ contact.street }}<br />
-        {{ contact.zipCity }}
+        Sicitalia<br />
+        {{ locale.isItalian() ? 'Titolare' : 'Inhaber' }}: {{ contact.name }}<br />
+        Beckerfelderstraße 96<br />
+        {{ contact.zipCity }}<br />
+        {{ locale.isItalian() ? 'Partita IVA' : 'Umsatzsteuer-Identifikationsnummer' }}: DE254&#160;217&#160;036
       </p>
       <p class="footer-phones">
         <a [href]="contact.phoneHref">{{ contact.phone }}</a>

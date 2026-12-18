@@ -79,7 +79,7 @@
 .wa-dialog h2 {
   position: relative;
   margin: 0;
-  font-family: 'Oswald', var(--font-body);
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3rem);
   font-weight: 600;
   line-height: 1.02;

@@ -1,65 +1,46 @@
-@if (submitted) {
-  <div class="success-msg">
-    <strong>{{ locale.isItalian() ? 'Grazie, ' + name + '! La tua richiesta è stata inviata.' : 'Danke, ' + name + '! Deine Anfrage ist raus.' }}</strong>
-    <p>
-      {{ locale.isItalian() ? 'Appuntamento richiesto:' : 'Wunschtermin:' }} {{ submittedSummary }}. {{ locale.isItalian() ? 'Dopo la conferma di Carmelo, riceverai l’invito a Microsoft Teams all’indirizzo' : 'Sobald Carmelo bestätigt, erhältst Du an' }}
-      {{ email }} {{ locale.isItalian() ? 'l’invito a Microsoft Teams.' : 'die Einladung zu Microsoft Teams.' }}
+<p class="booking-eyebrow">{{ locale.isItalian() ? 'Consulenza personale' : 'Persönliche Beratung' }}</p>
+<h2 class="booking-title">{{ locale.isItalian() ? 'Prenota un' : 'Termin' }} <em>{{ locale.isItalian() ? 'appuntamento.' : 'vereinbaren.' }}</em></h2>
+<div class="booking-grid">
+  <div>
+    <div class="cal-frame">
+      <div #calendar class="cal-embed"></div>
+      <div class="cal-brand-cover" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <p class="cal-fallback">
+      <a href="https://cal.com/carmelo-marotta-sicitalia-us8yq6/kundenberatung" target="_blank" rel="noopener noreferrer">
+        {{ locale.isItalian() ? 'Apri il calendario di prenotazione' : 'Buchungskalender öffnen' }}
+      </a>
     </p>
   </div>
-} @else {
-  <form (ngSubmit)="onSubmit()">
-    <div class="booking-grid">
-      <div class="booking-fields">
-        <p class="booking-kicker">Microsoft Teams · 30 {{ locale.isItalian() ? 'minuti' : 'Minuten' }}</p>
-        <h2 class="booking-title">{{ locale.isItalian() ? 'Prenota un' : 'Termin' }} <em>{{ locale.isItalian() ? 'appuntamento.' : 'vereinbaren.' }}</em></h2>
-        <p class="booking-lead">
-          {{ locale.isItalian() ? 'Scegli una fascia oraria disponibile a destra e inserisci i tuoi dati a sinistra. Ti invieremo il link Microsoft Teams.' : 'Wähle rechts einen freien Slot und trag links deine Daten ein. Wir melden uns mit dem Microsoft-Teams-Link.' }}
-        </p>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="vc-name">{{ locale.isItalian() ? 'Nome *' : 'Name *' }}</label>
-            <input id="vc-name" type="text" [(ngModel)]="name" name="name" required />
-          </div>
-          <div class="form-group">
-            <label for="vc-company">{{ locale.isItalian() ? 'Ragione sociale *' : 'Unternehmensname *' }}</label>
-            <input id="vc-company" type="text" [(ngModel)]="company" name="company" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="vc-email">{{ locale.isItalian() ? 'E-mail *' : 'E-Mail *' }}</label>
-            <input id="vc-email" type="email" [(ngModel)]="email" name="email" required />
-          </div>
-          <div class="form-group">
-            <label for="vc-phone">{{ locale.isItalian() ? 'Telefono' : 'Telefon' }}</label>
-            <input id="vc-phone" type="tel" [(ngModel)]="phone" name="phone" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="vc-message">{{ locale.isItalian() ? 'QUAL È LA TUA RICHIESTA?' : 'WAS GENAU IST DEIN ANLIEGEN?' }}</label>
-          <textarea
-            id="vc-message"
-            [(ngModel)]="message"
-            name="message"
-            rows="3"
-            [placeholder]="locale.isItalian() ? 'Il tuo messaggio (facoltativo)' : 'Deine Nachricht (optional)'"
-          ></textarea>
-          <p class="form-hint">
-            {{ locale.isItalian() ? '*Descrivici brevemente la tua richiesta. Vuoi parlare del nostro assortimento o provare un prodotto specifico?' : '*Teile uns gerne hier vorher mit, was dein Anliegen ist. Möchtest du über unser Sortiment sprechen oder ein bestimmtes Produkt testen?' }}
-          </p>
-          @if (selectedProducts().length) {
-            <p class="form-hint">{{ selectedProducts().length }} {{ locale.isItalian() ? 'prodotto/i aggiunto/i dal portfolio.' : 'Produkt(e) aus dem Portfolio übernommen.' }}</p>
-          }
-        </div>
-        <button type="submit" class="btn btn-primary btn-full" [disabled]="!canSubmit">
-          {{ locale.isItalian() ? 'Richiedi una videochiamata' : 'Video-Call anfragen' }}
-        </button>
-      </div>
-
-      <div class="booking-calendar">
-        <app-appointment-picker [(selectedDate)]="selectedDate" [(selectedTime)]="selectedTime" />
-      </div>
+  <div class="booking-instructions">
+    <div class="call-illustration" aria-hidden="true">
+      <svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="call-halo" cx="160" cy="100" r="88" fill="#F1E3CA"/>
+        <circle class="call-ring" cx="160" cy="100" r="72" stroke="#F25C19" stroke-width="2" stroke-dasharray="5 8"/>
+        <g class="call-screen">
+          <rect x="55" y="38" width="210" height="133" rx="16" fill="#240000"/>
+          <rect x="64" y="47" width="192" height="115" rx="9" fill="#FBF4E6"/>
+          <rect x="73" y="56" width="106" height="97" rx="8" fill="#F1E3CA"/>
+          <circle cx="126" cy="88" r="19" fill="#F2B632"/>
+          <path d="M91 141c3-20 16-31 35-31s32 11 35 31" fill="#C4161D"/>
+          <rect x="187" y="56" width="60" height="46" rx="7" fill="#C4161D"/>
+          <circle cx="217" cy="72" r="8" fill="#FBF4E6"/>
+          <path d="M202 94c2-9 7-13 15-13s13 4 15 13" fill="#FBF4E6"/>
+          <rect x="187" y="110" width="60" height="43" rx="7" fill="#240000"/>
+          <path d="M205 126h16v12h-16zM221 130l8-5v14l-8-5" stroke="#FBF4E6" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M131 171h58l7 13h-72l7-13Z" fill="#240000"/>
+          <rect x="111" y="184" width="98" height="6" rx="3" fill="#C4161D"/>
+        </g>
+        <g class="call-sparkle" stroke="#F25C19" stroke-width="3" stroke-linecap="round">
+          <path d="M48 54v14M41 61h14M273 115v12M267 121h12"/>
+        </g>
+      </svg>
     </div>
-  </form>
-}
+    <h3>{{ locale.isItalian() ? 'Come prenotare' : 'So vereinbarst du deinen Termin' }}</h3>
+    <ol>
+      <li>{{ locale.isItalian() ? 'Scegli una data disponibile nel calendario.' : 'Wähle ein freies Datum im Kalender.' }}</li>
+      <li>{{ locale.isItalian() ? 'Seleziona un orario disponibile.' : 'Wähle eine verfügbare Uhrzeit.' }}</li>
+      <li>{{ locale.isItalian() ? 'Inserisci i tuoi dati e conferma la prenotazione.' : 'Trage deine Daten ein und bestätige die Buchung.' }}</li>
+    </ol>
+  </div>
+</div>

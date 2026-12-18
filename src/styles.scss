@@ -1,13 +1,17 @@
 /* Sicitalia – Glass Glow Design System */
 
 :root {
-  --color-brand-dark: #5c2e2e;
-  --color-brand-red: #b21e23;
-  --color-brand-orange: #e85c1a;
-  --color-brand-beige: #e1c6a2;
-  --color-brand-cream: #faf6f0;
-  --color-text: #3d2c2c;
-  --color-text-muted: rgba(61, 44, 44, 0.72);
+  --color-brand-dark: #240000;
+  --color-brand-red: #c4161d;
+  --color-brand-orange: #f25c19;
+  --color-brand-beige: #f1e3ca;
+  --color-brand-cream: #fbf4e6;
+  --color-brand-night: #170000;
+  --color-brand-gold: #f2b632;
+  --color-brand-pistachio: #5f6f2e;
+  --color-brand-sand: #d9c7a8;
+  --color-text: #240000;
+  --color-text-muted: #6b4a3c;
   --color-text-inverse: #fff;
 
   /* Glass Glow tokens */
@@ -24,8 +28,8 @@
   --glass-glow-red: 0 0 40px rgba(178, 30, 35, 0.25);
   --glass-glow-orange: 0 0 40px rgba(232, 92, 26, 0.2);
 
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Zrnic', 'Comfortaa', system-ui, sans-serif;
+  --font-body: 'Frutiger LT Std', 'Frutiger', 'Hind', system-ui, sans-serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -71,7 +75,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-text);
-  background-color: #f5ebe0;
+  background-color: var(--color-brand-cream);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;

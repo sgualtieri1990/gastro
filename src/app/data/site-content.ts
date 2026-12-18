@@ -612,7 +612,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: 'Qualität am Teig',
     subtitle: 'Carmelo prüft jede Charge – authentisch, luftig, servierfertig.',
     thumbnail: '/images/instagram-reel-folge-1.jpg',
-    reelUrl: 'https://www.instagram.com/sicitalia/reels/',
+    reelUrl: 'https://www.instagram.com/sicitalia.eu/',
     alt: 'Instagram Reel Folge 1 – Teigqualität',
   },
   {
@@ -621,7 +621,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: 'Behind the Scenes – Zutaten & Handwerk',
     subtitle: 'Ein Blick in die Produktion: echte Zutaten, echte italienische Handarbeit.',
     thumbnail: '/images/instagram-reel-folge-2.jpg',
-    reelUrl: 'https://www.instagram.com/sicitalia/reels/',
+    reelUrl: 'https://www.instagram.com/sicitalia.eu/',
     alt: 'Instagram Reel Folge 2 – Zutaten und Handwerk',
   },
   {
@@ -630,7 +630,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: 'In der Produktion – Küche & Team',
     subtitle: 'Wo Sicitalia-Qualität entsteht – hinter den Kulissen in der Küche.',
     thumbnail: '/images/instagram-reel-folge-3.jpg',
-    reelUrl: 'https://www.instagram.com/sicitalia/reels/',
+    reelUrl: 'https://www.instagram.com/sicitalia.eu/',
     alt: 'Instagram Reel Folge 3 – Küche und Team',
   },
   {
@@ -639,7 +639,7 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     title: 'Pasticceria – Süße Highlights',
     subtitle: 'Dessert-Klassiker und süße Momente für deine Gäste.',
     thumbnail: '/images/instagram-reel-folge-4.jpg',
-    reelUrl: 'https://www.instagram.com/sicitalia/reels/',
+    reelUrl: 'https://www.instagram.com/sicitalia.eu/',
     alt: 'Instagram Reel Folge 4 – Pasticceria Highlights',
   },
 ];
@@ -687,7 +687,7 @@ export const CONTACT = {
   phoneHref: 'tel:+491783572191',
   whatsapp: '+49 178 357 2191',
   whatsappLink: 'https://wa.me/491783572191',
-  instagram: 'https://www.instagram.com/sicitalia/',
+  instagram: 'https://www.instagram.com/sicitalia.eu/',
   facebook: 'https://www.facebook.com/sicitalia/',
   youtubeVideo: 'https://www.youtube-nocookie.com/embed/2tfmFIvD4Ls',
   quote:
