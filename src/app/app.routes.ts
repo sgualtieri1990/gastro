@@ -77,6 +77,11 @@ export const routes: Routes = [
         data: { title: 'Technische Datenblätter (TDB) erhalten', doc: 'tdb' },
       },
       {
+        path: 'impressum',
+        loadComponent: () => import('./pages/legal/legal').then(m => m.Legal),
+        data: { title: 'Impressum', doc: 'impressum' },
+      },
+      {
         path: 'datenschutz',
         loadComponent: () => import('./pages/legal/legal').then(m => m.Legal),
         data: { title: 'Datenschutzerklärung', doc: 'datenschutz' },

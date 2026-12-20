@@ -314,12 +314,40 @@ export const TDB: LegalDoc = {
 
 /** Zuordnung über `data.doc` in den Routen. */
 export const LEGAL_DOCS: Record<string, LegalDoc> = {
+  impressum: {
+    title: 'Impressum',
+    blocks: [
+      h2('Anbieter'),
+      p('Sicitalia\nInhaber: Carmelo Marotta\nBeckerfelderstraße 96\n47269 Duisburg\nDeutschland'),
+      h2('Kontakt'),
+      { type: 'links', links: [
+        { label: 'E-Mail', text: 'info@sicitalia.eu', href: 'mailto:info@sicitalia.eu' },
+        { label: 'Telefon', text: '+49 178 357 2191', href: 'tel:+491783572191' },
+      ] },
+      h2('Umsatzsteuer-Identifikationsnummer'),
+      p('DE254\u00a0217\u00a0036'),
+    ],
+  },
   datenschutz: DATENSCHUTZ,
   agb: AGB,
   tdb: TDB,
 };
 
 export const LEGAL_DOCS_IT: Record<string, LegalDoc> = {
+  impressum: {
+    title: 'Note legali',
+    blocks: [
+      h2('Fornitore'),
+      p('Sicitalia\nTitolare: Carmelo Marotta\nBeckerfelderstraße 96\n47269 Duisburg\nGermania'),
+      h2('Contatti'),
+      { type: 'links', links: [
+        { label: 'E-mail', text: 'info@sicitalia.eu', href: 'mailto:info@sicitalia.eu' },
+        { label: 'Telefono', text: '+49 178 357 2191', href: 'tel:+491783572191' },
+      ] },
+      h2('Numero di identificazione IVA'),
+      p('DE254\u00a0217\u00a0036'),
+    ],
+  },
   datenschutz: {
     title: 'Informativa sulla privacy',
     blocks: [

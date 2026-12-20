@@ -19,6 +19,7 @@ export class Legal {
   get title(): string {
     if (!this.locale.isItalian()) return this.germanTitle;
     const titles: Record<string, string> = {
+      Impressum: 'Note legali',
       'Technische Datenblätter (TDB) erhalten': 'Richiedi le schede tecniche (TDS)',
       Datenschutzerklärung: 'Informativa sulla privacy',
       Barrierefreiheitserklärung: 'Dichiarazione di accessibilità',

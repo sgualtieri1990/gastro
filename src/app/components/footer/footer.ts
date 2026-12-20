@@ -35,6 +35,7 @@ export class Footer {
       return label;
     }
     const labels: Record<string, string> = {
+      'Impressum': 'Note legali',
       'Technische Datenblätter (TDB) erhalten': 'Richiedi le schede tecniche (TDB)',
       'Datenschutzerklärung': 'Informativa sulla privacy',
       'Barrierefreiheitserklärung': 'Dichiarazione di accessibilità',

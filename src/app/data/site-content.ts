@@ -668,6 +668,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
 ];
 
 export const LEGAL_LINKS = [
+  { label: 'Impressum', href: '/impressum' },
   { label: 'Technische Datenblätter (TDB) erhalten', href: '/tdb' },
   { label: 'Datenschutzerklärung', href: '/datenschutz' },
   { label: 'Barrierefreiheitserklärung', href: '/barrierefreiheit' },
